@@ -63,8 +63,8 @@ function Rows({ groups, a, showMgr }: { groups: Group[]; a: Appraisal; showMgr: 
             return (
               <View key={i.id} style={st.tr} wrap={false}>
                 <Text style={[st.td, st.c1]}>{t(i.label)}</Text>
-                <Text style={[st.td, st.c2, { fontSize: 8.5 }]}>{s ? `${s} - ${scoreLabel(s)}` : ""}</Text>
-                <Text style={[st.td, st.c3, { fontSize: 8.5 }]}>{m ? `${m} - ${scoreLabel(m)}` : ""}</Text>
+                <Text style={[st.td, st.c2, { fontSize: 8.5 }]}>{s ? scoreLabel(s) : ""}</Text>
+                <Text style={[st.td, st.c3, { fontSize: 8.5 }]}>{m ? scoreLabel(m) : ""}</Text>
                 <View style={[st.td, st.c4]}>
                   {sr ? <Text style={{ fontSize: 8 }}>Staff: {t(sr)}</Text> : null}
                   {mr ? <Text style={{ fontSize: 8 }}>Manager: {t(mr)}</Text> : null}
@@ -101,7 +101,7 @@ function FormPage({ a, showMgr }: { a: Appraisal; showMgr: boolean }) {
       </View>
 
       <View style={st.scale}>
-        {SCALE.map((x) => (<View key={x.v} style={st.scaleBox}><Text style={{ fontFamily: "Helvetica-Bold" }}>{x.v} = {x.label}</Text></View>))}
+        {SCALE.map((x) => (<View key={x.v} style={st.scaleBox}><Text style={{ fontFamily: "Helvetica-Bold" }}>{x.label}</Text></View>))}
       </View>
 
       <Text style={st.bar}>SECTION A: SELF ASSESSMENT / PERSONAL DEVELOPMENT REVIEW (completed by appraisee)</Text>
@@ -121,7 +121,6 @@ function FormPage({ a, showMgr }: { a: Appraisal; showMgr: boolean }) {
           {SCALE.map((x) => (
             <View key={x.v} style={[st.tr, { alignItems: "center", padding: 4 }]}>
               <View style={[st.mark, final === x.v ? st.markOn : {}]}>{final === x.v ? <Text style={{ color: "#fff", fontSize: 7, fontFamily: "Helvetica-Bold" }}>X</Text> : null}</View>
-              <Text style={{ width: 16, fontFamily: "Helvetica-Bold" }}>{x.v}</Text>
               <Text style={final === x.v ? { fontFamily: "Helvetica-Bold" } : {}}>{x.label}</Text>
             </View>
           ))}

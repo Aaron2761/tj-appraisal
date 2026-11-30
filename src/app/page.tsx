@@ -6,7 +6,18 @@ import { IconArrowRight, IconBriefcase, IconUsers } from "@/components/Icons";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const me = await getMe();
+  let me = null as Awaited<ReturnType<typeof getMe>>;
+  let problem = "";
+  try { me = await getMe(); } catch (e) { problem = (e as Error).message || "Unknown error"; }
+  if (problem) {
+    return (
+      <div className="card mx-auto mt-8 max-w-xl border-red-300 bg-red-50 text-red-900">
+        <h1 className="text-lg font-extrabold">The site cannot reach its database</h1>
+        <p className="mt-2 text-sm">{problem}</p>
+        <p className="mt-3 text-sm">Open <a className="font-bold underline" href="/api/health">/api/health</a> to see exactly what to fix (missing Supabase keys, or the table not created).</p>
+      </div>
+    );
+  }
   return (
     <>
       <div className="mb-8 mt-4 text-center">

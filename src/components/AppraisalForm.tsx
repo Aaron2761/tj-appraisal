@@ -23,8 +23,7 @@ function Pills({ value, onChange, disabled, label, tone }: { value?: number; onC
         return (
           <button key={s.v} type="button" role="radio" aria-checked={sel} disabled={disabled} onClick={() => onChange(s.v)}
             className={`flex min-h-12 flex-col items-center justify-center rounded-xl border px-2 py-1.5 text-center leading-tight transition ${sel ? on : "border-stone-300 bg-white text-stone-700 hover:border-stone-400 hover:bg-stone-50"} ${disabled && !sel ? "opacity-40" : ""} ${disabled ? "cursor-default" : "cursor-pointer"}`}>
-            <span className="text-base font-extrabold">{s.v}</span>
-            <span className="text-[11px] font-medium">{s.label}</span>
+            <span className="text-sm font-bold">{s.label}</span>
           </button>
         );
       })}
@@ -157,8 +156,8 @@ export default function AppraisalForm(p: Props) {
         <summary className="cursor-pointer font-bold">How to fill in this form</summary>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-stone-700">
           <li>Section A is the self-assessment, completed by the staff member.</li>
-          <li>Rating scale: <b>1</b> Exceeds Expectation · <b>2</b> Meets Expectation · <b>3</b> Satisfactory · <b>4</b> Must Improve.</li>
-          <li>Tap a number to score. Add a short remark or example if you like.</li>
+          <li>Rating scale: Exceeds Expectation · Meets Expectation · Satisfactory · Must Improve.</li>
+          <li>Tap an option to score. Add a short remark or example if you like.</li>
           <li>The staff member and the Line Manager should discuss the ratings and development needs together.</li>
           <li>Staff sign by submitting; the Line Manager signs by submitting their review; HR confirms at the end.</li>
         </ul>

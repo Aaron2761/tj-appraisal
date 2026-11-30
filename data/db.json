@@ -1,0 +1,257 @@
+{
+ "users": {
+  "f395a632-9d7c-4f13-82e1-abe44674e224": {
+   "id": "f395a632-9d7c-4f13-82e1-abe44674e224",
+   "username": "hr@tomatojos.net",
+   "name": "HR Admin",
+   "role": "hr",
+   "active": true,
+   "passHash": "edc9db77672a5bb4385db219a86073f4:72e2ef5c993434146a7e3c238ff7a16dbd0901aea5a9fce7bfeba81b26a20690"
+  },
+  "af8a8d9a-ca38-48c7-89f8-fc40db52e143": {
+   "id": "af8a8d9a-ca38-48c7-89f8-fc40db52e143",
+   "username": "bitrus1",
+   "name": "BITRUS MADAKI",
+   "role": "manager",
+   "passHash": "5602b48c44e4128b942b031360473591:1decbb9dd021d3ccdd7f817126c7ae9b3f0b49055f55b9e9cf3af6bfcd7431a1",
+   "active": true,
+   "tempPassword": "123456789"
+  }
+ },
+ "departments": {
+  "6e9153e5-85cd-4b19-aba0-ff9b55712514": {
+   "id": "6e9153e5-85cd-4b19-aba0-ff9b55712514",
+   "name": "HUMAN RESOURCE",
+   "manager_id": "af8a8d9a-ca38-48c7-89f8-fc40db52e143"
+  },
+  "dept-hr": {
+   "id": "dept-hr",
+   "name": "Human Resources",
+   "parent_id": "6e9153e5-85cd-4b19-aba0-ff9b55712514",
+   "manager_id": null
+  },
+  "dept-processing": {
+   "id": "dept-processing",
+   "name": "Processing",
+   "parent_id": null,
+   "manager_id": null
+  },
+  "dept-packaged-foods": {
+   "id": "dept-packaged-foods",
+   "name": "Packaged Foods",
+   "parent_id": "dept-processing",
+   "manager_id": null
+  },
+  "dept-qa": {
+   "id": "dept-qa",
+   "name": "Quality Assurance",
+   "parent_id": "dept-processing",
+   "manager_id": null
+  }
+ },
+ "staff": {
+  "99ad0b23-5fc5-41b2-9ca9-80f7c18d59dc": {
+   "id": "99ad0b23-5fc5-41b2-9ca9-80f7c18d59dc",
+   "full_name": "David AARON",
+   "department_id": "6e9153e5-85cd-4b19-aba0-ff9b55712514",
+   "job_title": "IT OFFICER",
+   "date_of_employment": "2026-12-02",
+   "manager_id": "af8a8d9a-ca38-48c7-89f8-fc40db52e143",
+   "active": true
+  }
+ },
+ "cycles": {
+  "32078dfb-1fc5-4485-a67f-5ed626176a06": {
+   "id": "32078dfb-1fc5-4485-a67f-5ed626176a06",
+   "name": "Annual Appraisal 2026",
+   "period": "January – December 2026",
+   "created_at": "2026-11-30T07:46:10.242Z"
+  }
+ },
+ "appraisals": {
+  "04043a86-9623-4f77-a06c-0b52434e9587": {
+   "id": "04043a86-9623-4f77-a06c-0b52434e9587",
+   "cycle_id": "32078dfb-1fc5-4485-a67f-5ed626176a06",
+   "staff_id": "99ad0b23-5fc5-41b2-9ca9-80f7c18d59dc",
+   "status": "submitted",
+   "template": {
+    "indicators": [
+     {
+      "title": "Business Objectives",
+      "items": [
+       {
+        "id": "i1",
+        "label": "Achievement of departmental targets"
+       },
+       {
+        "id": "i2",
+        "label": "Quality and accuracy of work"
+       },
+       {
+        "id": "i3",
+        "label": "Timeliness of delivery"
+       },
+       {
+        "id": "i4",
+        "label": "Stakeholder / customer service"
+       }
+      ]
+     },
+     {
+      "title": "Operational Objectives",
+      "items": [
+       {
+        "id": "i5",
+        "label": "Process improvement and efficiency"
+       },
+       {
+        "id": "i6",
+        "label": "Teamwork and collaboration"
+       },
+       {
+        "id": "i7",
+        "label": "Compliance with policies and procedures"
+       }
+      ]
+     },
+     {
+      "title": "Development Objective",
+      "items": [
+       {
+        "id": "i8",
+        "label": "New skill acquired/learned (in relation to business) / People development"
+       }
+      ]
+     }
+    ],
+    "competencies": [
+     {
+      "title": "Generic",
+      "items": [
+       {
+        "id": "i9",
+        "label": "Policy, SOP formulation/Implementation"
+       },
+       {
+        "id": "i10",
+        "label": "Quality of Service Delivery"
+       },
+       {
+        "id": "i11",
+        "label": "Professional Knowledge"
+       }
+      ]
+     },
+     {
+      "title": "Behavioural",
+      "items": [
+       {
+        "id": "i12",
+        "label": "Accountability"
+       },
+       {
+        "id": "i13",
+        "label": "Personal Effectiveness"
+       },
+       {
+        "id": "i14",
+        "label": "Integrity"
+       },
+       {
+        "id": "i15",
+        "label": "Drive and Resilience"
+       }
+      ]
+     },
+     {
+      "title": "Functional",
+      "items": [
+       {
+        "id": "i16",
+        "label": "Strategic planning/ support"
+       },
+       {
+        "id": "i17",
+        "label": "Operation management"
+       },
+       {
+        "id": "i18",
+        "label": "People management/Team work"
+       }
+      ]
+     }
+    ]
+   },
+   "self": {
+    "achievements": "GDFGHYIYOGOIROEIYOIGEHIGOIHGKKHJH",
+    "suggestions": "HGGFKJJHHOHOKJHJJPOPPOIPOJ",
+    "comments": "IIPOIPOIIPOPIPOIIOIO",
+    "scores": {
+     "i1": 3,
+     "i2": 3,
+     "i4": 2,
+     "i5": 3,
+     "i6": 3,
+     "i7": 3,
+     "i8": 3,
+     "i9": 3,
+     "i10": 3,
+     "i11": 3,
+     "i12": 3,
+     "i13": 3,
+     "i14": 3,
+     "i15": 3,
+     "i16": 3,
+     "i17": 3,
+     "i18": 3,
+     "i3": 2
+    },
+    "remarks": {},
+    "signedName": "David AARON",
+    "signedAt": "2026-11-30T08:57:46.198Z"
+   },
+   "manager": {},
+   "hr": {},
+   "submitted_at": "2026-11-30T08:57:46.198Z",
+   "reviewed_at": null,
+   "completed_at": null,
+   "updated_at": "2026-11-30T08:57:46.198Z"
+  }
+ },
+ "templates": {
+  "tpl-default": {
+   "id": "tpl-default",
+   "name": "Default (all other departments)",
+   "department_id": null,
+   "level": "all",
+   "body": "# KEY CONTRIBUTIONS\n## Business Objectives\nAchievement of departmental targets\nQuality and accuracy of work\nTimeliness of delivery\nStakeholder / customer service\n## Operational Objectives\nProcess improvement and efficiency\nTeamwork and collaboration\nCompliance with policies and procedures\n## Development Objective\nNew skill acquired/learned (in relation to business) / People development\n# COMPETENCY RATING\n## Generic\nPolicy, SOP formulation/Implementation\nQuality of Service Delivery\nProfessional Knowledge\n## Behavioural\nAccountability\nPersonal Effectiveness\nIntegrity\nDrive and Resilience\n## Functional\nStrategic planning/ support\nOperation management\nPeople management/Team work\n"
+  },
+  "tpl-hr": {
+   "id": "tpl-hr",
+   "name": "Human Resources - Staff",
+   "department_id": "dept-hr",
+   "level": "staff",
+   "body": "# KEY CONTRIBUTIONS\n## Business Objectives\nEmployee documentation\nCompliance and Risk Management\nStaff headcount\nEmployee retention/engagements\nEmployee Relation\n## Operational Objectives\nImprove employee Satisfaction\nChampion inclusive corporate culture align with company values\nImplement policies for employee wellbeing\n## Development Objective\nNew Skill Acquired/Learned (in relation to business) / People development\n# COMPETENCY RATING\n## Generic\nPolicy, SOP formulation/Implementation\nQuality of Service Delivery\nProfessional Knowledge\n## Behavioural\nAccountability\nPersonal Effectiveness\nIntegrity\nDrive and Resilience\n## Functional\nStrategic planning/ support\nOperation management\nPeople management/Team work\n"
+  },
+  "tpl-pf": {
+   "id": "tpl-pf",
+   "name": "Packaged Foods - Staff",
+   "department_id": "dept-packaged-foods",
+   "level": "staff",
+   "body": "# KEY CONTRIBUTIONS\n## Business Objectives\nVolume of Tomatoes Processed\nProcessing Yield Efficiency\nCartons Produced to Spec\nDaily Production output vs plan\nProduct Rejection Rate\n## Operational Objectives\nSOP Adherence\nHealth, Safety & Environment (HSE) Compliance\nEquipment/Line Utilization\n## Development Objective\nNew Skill Acquired/Learned (in relation to business)\nProcess Improvement Initiatives Contributed\n# COMPETENCY RATING\n## Generic\nPolicy compliance\nQuality of Service Delivery\nProfessional Knowledge\n## Behavioural\nAccountability\nConfidentiality\nIntegrity\nDrive and Resilience\n## Functional\nTechnical Proficiency (Processing / Production / QA)\nProblem-Solving & Decision-Making\nReporting & Record Keeping\n"
+  },
+  "tpl-qa": {
+   "id": "tpl-qa",
+   "name": "Quality Assurance - Staff",
+   "department_id": "dept-qa",
+   "level": "staff",
+   "body": "# KEY CONTRIBUTIONS\n## Business Objectives\nProduct Rejection Rate\nRegulatory Compliance (NAFDAC/FSSAI)\nCustomer Complaint Rate\nShelf-Life Compliance Rate\nFirst-Pass Quality Rate\n## Operational Objectives\nSOP Adherence\nHealth, Safety & Environment (HSE) Compliance\nEquipment/Line Utilization\n## Development Objective\nNew Skill Acquired/Learned (in relation to business)\nProcess Improvement Initiatives Contributed\n# COMPETENCY RATING\n## Generic\nPolicy compliance\nQuality of Service Delivery\nProfessional Knowledge\n## Behavioural\nAccountability\nConfidentiality\nIntegrity\nDrive and Resilience\n## Functional\nTechnical Proficiency (Processing / Production / QA)\nProblem-Solving & Decision-Making\nReporting & Record Keeping\n"
+  }
+ },
+ "settings": {
+  "seeded_questions_v1": {
+   "id": "seeded_questions_v1",
+   "value": "2026-11-30T10:11:25.250Z"
+  }
+ }
+}
