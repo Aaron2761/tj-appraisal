@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tomato-50: #fff3f0;
+  --color-tomato-100: #ffe1da;
+  --color-tomato-200: #ffc2b4;
+  --color-tomato-500: #ee3a1c;
+  --color-tomato-600: #d42f14;
+  --color-tomato-700: #ac250f;
+  --color-olive-50: #f7f7e6;
+  --color-olive-100: #ebebc4;
+  --color-olive-500: #8b8a1f;
+  --color-olive-700: #6a6914;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html { font-size: 16px; }
+  body { @apply bg-stone-50 text-stone-800 antialiased; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-amber-500; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-stone-200 bg-white p-5 shadow-sm; }
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 transition hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply border-tomato-600 bg-tomato-600 text-white hover:bg-tomato-700; }
+  .btn-olive { @apply border-olive-700 bg-olive-700 text-white hover:bg-olive-500; }
+  .btn-danger { @apply border-red-300 text-red-700 hover:bg-red-50; }
+  .field { @apply min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-base text-stone-900 placeholder:text-stone-400 read-only:bg-stone-100 disabled:bg-stone-100; }
+  .label { @apply mb-1 block text-sm font-semibold text-stone-700; }
+  .badge { @apply inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .th { @apply px-3 py-2 text-left text-xs font-bold uppercase tracking-wide text-stone-500; }
+  .td { @apply border-t border-stone-100 px-3 py-3 align-top text-sm; }
+  .banner { @apply mb-4 rounded-xl border px-4 py-3 text-sm; }
+  .h1 { @apply text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl; }
+}

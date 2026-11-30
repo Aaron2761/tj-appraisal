@@ -1,0 +1,30 @@
+{
+  "name": "appraisal-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next build && next start -p 3000",
+    "serve": "next start -p 3000"
+  },
+  "dependencies": {
+    "@react-pdf/renderer": "^4.9.2",
+    "@supabase/supabase-js": "^2.119.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "exceljs": "^4.4.0",
+    "next": "^15.5.29",
+    "papaparse": "^5.7.1",
+    "postcss": "^8.5.34",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}
