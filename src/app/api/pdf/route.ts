@@ -7,9 +7,10 @@ import type { AppraisalRec } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 // All submitted forms in one PDF (HR: everyone, manager: own team). Optional ?dept=ID
-export async function GET(req: Request) {
+async function handle(req: Request) {
   const me = await getMe();
   if (!me) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
   const sp = new URL(req.url).searchParams;
@@ -29,4 +30,12 @@ export async function GET(req: Request) {
     "Content-Type": "application/pdf",
     "Content-Disposition": `attachment; filename="${cycle.name.replace(/[^\w-]+/g, "_")}_${scope === "all" ? "all_forms" : "my_team"}.pdf"`,
   } });
+}
+
+export async function GET(req: Request) {
+  try { return await handle(req); }
+  catch (e) {
+    console.error("PDF error:", e);
+    return NextResponse.json({ error: "The PDF could not be created: " + ((e as Error).message || "unknown error") }, { status: 500 });
+  }
 }

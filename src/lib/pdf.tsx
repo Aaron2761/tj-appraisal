@@ -78,14 +78,14 @@ function Rows({ groups, a, showMgr }: { groups: Group[]; a: Appraisal; showMgr: 
   );
 }
 
-function FormPage({ a, showMgr }: { a: Appraisal; showMgr: boolean }) {
+function FormPage({ a, showMgr, safe }: { a: Appraisal; showMgr: boolean; safe?: boolean }) {
   const final = showMgr ? a.manager.final : undefined;
   const career = showMgr ? (a.manager.career ?? []) : [];
   const careerRows = Array.from({ length: 5 }, (_, i) => career[i] ?? { area: "", training: "", duration: "" });
   return (
     <Page size="A4" style={st.page}>
       <View style={st.head}>
-        <Image src={LOGO_DATA_URI} style={st.logo} />
+        {safe ? null : <Image src={LOGO_DATA_URI} style={st.logo} />}
         <View>
           <Text style={st.company}>{t(COMPANY).toUpperCase()}</Text>
           <Text style={st.title}>Annual Employee Performance Evaluation Form</Text>
@@ -154,11 +154,12 @@ function FormPage({ a, showMgr }: { a: Appraisal; showMgr: boolean }) {
       </View>
 
       <View style={st.sig} wrap={false}>
-        {[["Employee's Sign & Date", a.self.signedName, a.self.signedAt], ["Line Manager (LM) Sign & Date", showMgr ? a.manager.signedName : "", showMgr ? a.manager.signedAt : ""],
-          ["HR Manager's Sign & Date", showMgr ? a.hr.signedName : "", showMgr ? a.hr.signedAt : ""]].map(([k, n, d]) => (
+        {[["Employee's Sign & Date", a.self.signedName, a.self.signedAt, a.self.signature], ["Line Manager (LM) Sign & Date", showMgr ? a.manager.signedName : "", showMgr ? a.manager.signedAt : "", showMgr ? a.manager.signature : ""],
+          ["HR Manager's Sign & Date", showMgr ? a.hr.signedName : "", showMgr ? a.hr.signedAt : "", showMgr ? a.hr.signature : ""]].map(([k, n, d, g]) => (
           <View key={k} style={st.sigBox}>
             <Text style={{ fontSize: 8, color: "#57534e" }}>{k}</Text>
-            <Text style={st.sigName}>{t(n)}</Text>
+            {g && !safe ? <Image src={g} style={{ width: "100%", height: 38, marginTop: 4, objectFit: "contain", objectPosition: "left" }} /> : <Text style={st.sigName}>{t(n)}</Text>}
+            {g && !safe && n ? <Text style={{ fontSize: 8, color: "#1c1917" }}>{t(n)}</Text> : null}
             <Text style={{ fontSize: 8, color: "#57534e" }}>{fmt(d)}</Text>
           </View>
         ))}
@@ -175,12 +176,17 @@ function FormPage({ a, showMgr }: { a: Appraisal; showMgr: boolean }) {
 export type PdfItem = { a: Appraisal; showMgr: boolean };
 
 export async function renderForms(items: PdfItem[]): Promise<Buffer> {
-  const doc = (
+  const build = (safe: boolean) => (
     <Document title="Annual Employee Performance Evaluation" author={COMPANY}>
-      {items.map((x) => <FormPage key={x.a.id} a={x.a} showMgr={x.showMgr} />)}
+      {items.map((x) => <FormPage key={x.a.id} a={x.a} showMgr={x.showMgr} safe={safe} />)}
     </Document>
   );
-  return renderToBuffer(doc);
+  try { return await renderToBuffer(build(false)); }
+  catch (e) {
+    // If an image (logo / signature) cannot be read, still produce the PDF without pictures.
+    console.error("PDF render failed, retrying without images:", e);
+    return renderToBuffer(build(true));
+  }
 }
 
 export const safeName = (s: string) => s.replace(/[^\w]+/g, "_").replace(/^_+|_+$/g, "") || "form";

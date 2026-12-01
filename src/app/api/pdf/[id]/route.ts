@@ -7,10 +7,11 @@ import { renderForms, safeName } from "@/lib/pdf";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 // One form as a PDF. Staff (no login) get only their own answers;
 // a signed-in manager/HR person with access also gets the manager part.
-export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
+async function handle(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
   const v = await getView(id);
   if (!v) return NextResponse.json({ error: "Not found." }, { status: 404 });
@@ -24,4 +25,12 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
     "Content-Type": "application/pdf",
     "Content-Disposition": `${dl ? "attachment" : "inline"}; filename="${safeName(v.a.employee_name)}_appraisal.pdf"`,
   } });
+}
+
+export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
+  try { return await handle(req, ctx); }
+  catch (e) {
+    console.error("PDF error:", e);
+    return NextResponse.json({ error: "The PDF could not be created: " + ((e as Error).message || "unknown error") }, { status: 500 });
+  }
 }

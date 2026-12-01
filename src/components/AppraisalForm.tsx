@@ -5,6 +5,7 @@ import type { Appraisal, Career, Group, ManagerData, SelfData } from "@/lib/type
 import { SCALE, STATUS_LABEL } from "@/lib/types";
 import type { ActionDef } from "@/lib/access";
 import { IconCheckCircle, IconDownload, IconPrinter } from "./Icons";
+import SignaturePad from "./SignaturePad";
 
 type Props = {
   appraisal: Appraisal; period: string;
@@ -40,6 +41,7 @@ export default function AppraisalForm(p: Props) {
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const [touched, setTouched] = useState(false);
+  const [hrSig, setHrSig] = useState("");
   const first = useRef(true);
   const editable = p.canEditSelf || p.canEditMgr;
 
@@ -60,10 +62,12 @@ export default function AppraisalForm(p: Props) {
   }, [self, mgr]); // eslint-disable-line
 
   async function run(def: ActionDef) {
+    const needSig = (def.action === "submit" && !self.signature) || (def.action === "complete_review" && !mgr.signature) || (def.action === "hr_sign" && !hrSig);
+    if (needSig) { setErr("Please sign in the signature box at the bottom of the form before you continue (draw it, or upload / paste a picture of your signature)."); window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); return; }
     if (def.confirm && !window.confirm(def.confirm)) return;
     setBusy(true); setErr("");
     const r = await fetch(p.apiUrl, { method: "PUT", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: def.action, self: p.canEditSelf ? self : undefined, manager: p.canEditMgr ? mgr : undefined }) });
+      body: JSON.stringify({ action: def.action, self: p.canEditSelf ? self : undefined, manager: p.canEditMgr ? mgr : undefined, hr: def.action === "hr_sign" ? { signature: hrSig } : undefined }) });
     const j = await r.json().catch(() => ({}));
     setBusy(false);
     if (!r.ok) { setErr(j.error || "Something went wrong."); setTouched(true); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
@@ -114,12 +118,20 @@ export default function AppraisalForm(p: Props) {
     : a.status === "submitted" ? (p.canEditMgr ? "Your turn: read the staff member's answers, give your own score for every question, add your comments and career plan, then submit your review." : "Waiting for the manager's review.")
     : a.status === "reviewed" ? "The manager has submitted. Waiting for HR confirmation." : "This appraisal is completed.";
 
-  const sig = (title: string, name?: string, at?: string) => (
+  const sig = (title: string, o: { editable: boolean; value?: string; set?: (v: string) => void; name?: string; at?: string }) => (
     <div className="min-h-24 rounded-xl border border-dashed border-stone-400 p-3">
       <p className="text-xs font-bold uppercase tracking-wide text-stone-500">{title}</p>
-      {name ? <><p className="mt-1 font-serif text-xl italic">{name}</p><p className="text-xs text-stone-500">{new Date(at!).toLocaleString("en-GB")}</p></> : <p className="mt-2 text-sm text-stone-400">Not signed yet</p>}
+      {o.editable ? <SignaturePad label={`${title} signature`} value={o.value} onChange={(v) => o.set?.(v)} />
+        : o.value ? (
+          <>{/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={o.value} alt={`${title} signature`} className="mt-2 h-20 w-auto max-w-full object-contain" />
+            {o.name && <p className="text-xs text-stone-600">{o.name}{o.at ? ` · ${new Date(o.at).toLocaleString("en-GB")}` : ""}</p>}</>
+        ) : o.name ? <><p className="mt-1 font-serif text-xl italic">{o.name}</p><p className="text-xs text-stone-500">{new Date(o.at!).toLocaleString("en-GB")}</p></>
+        : <p className="mt-2 text-sm text-stone-400">Not signed yet</p>}
     </div>
   );
+  const hrEditable = p.actions.some((d) => d.action === "hr_sign");
+  const anySign = p.canEditSelf || p.canEditMgr || hrEditable;
 
   return (
     <div className="pb-28">
@@ -159,7 +171,7 @@ export default function AppraisalForm(p: Props) {
           <li>Rating scale: Exceeds Expectation · Meets Expectation · Satisfactory · Must Improve.</li>
           <li>Tap an option to score. Add a short remark or example if you like.</li>
           <li>The staff member and the Line Manager should discuss the ratings and development needs together.</li>
-          <li>Staff sign by submitting; the Line Manager signs by submitting their review; HR confirms at the end.</li>
+          <li>Sign in the signature box at the bottom before you submit: draw it with your finger or mouse, or upload / paste a picture of your signature. The Line Manager signs when submitting their review; HR signs when confirming.</li>
         </ul>
       </details>
 
@@ -214,10 +226,10 @@ export default function AppraisalForm(p: Props) {
 
       <div className="card mt-4">
         <h3 className="mb-3 font-bold">Sign-off</h3>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {sig("Employee", self.signedName, self.signedAt)}
-          {sig("Line Manager", mgr.signedName, mgr.signedAt)}
-          {sig("HR Manager", a.hr.signedName, a.hr.signedAt)}
+        <div className={`grid gap-3 ${anySign ? "" : "sm:grid-cols-3"}`}>
+          {sig("Employee", { editable: p.canEditSelf, value: self.signature, set: (v) => setS({ signature: v }), name: self.signedName, at: self.signedAt })}
+          {sig("Line Manager", { editable: p.canEditMgr, value: mgr.signature, set: (v) => setM({ signature: v }), name: mgr.signedName, at: mgr.signedAt })}
+          {sig("HR Manager", { editable: hrEditable, value: hrEditable ? hrSig : a.hr.signature, set: setHrSig, name: a.hr.signedName, at: a.hr.signedAt })}
         </div>
       </div>
 

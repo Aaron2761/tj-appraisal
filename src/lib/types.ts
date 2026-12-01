@@ -6,13 +6,13 @@ export type Career = { area: string; training: string; duration: string };
 export type SelfData = {
   achievements?: string; suggestions?: string;
   scores?: Record<string, number>; remarks?: Record<string, string>;
-  comments?: string; signedName?: string; signedAt?: string;
+  comments?: string; signedName?: string; signedAt?: string; signature?: string;
 };
 export type ManagerData = {
   scores?: Record<string, number>; remarks?: Record<string, string>;
-  comments?: string; final?: number; career?: Career[]; signedName?: string; signedAt?: string;
+  comments?: string; final?: number; career?: Career[]; signedName?: string; signedAt?: string; signature?: string;
 };
-export type HrData = { signedName?: string; signedAt?: string };
+export type HrData = { signedName?: string; signedAt?: string; signature?: string };
 export type Status = "draft" | "submitted" | "reviewed" | "completed";
 
 /* stored records */
