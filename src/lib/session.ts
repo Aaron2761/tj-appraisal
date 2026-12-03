@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { cookies } from "next/headers";
 import { list, put, uid } from "./store";
 import { seedQuestionSets } from "./seed";
+import { seedQuestionSetsV2 } from "./seed2";
 import type { Cycle, Me, User } from "./types";
 
 const SECRET = process.env.AUTH_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || "dev-only-secret-change-me";
@@ -57,6 +58,7 @@ export function ensureSeed() {
       await put("cycles", id, { id, name: `Annual Appraisal ${y}`, period: `January – December ${y}`, created_at: new Date().toISOString() } satisfies Cycle);
     }
     await seedQuestionSets();
+    await seedQuestionSetsV2().catch((e) => console.error("Question set import failed (site keeps working):", e));
   })().catch((e) => { seeding = null; throw e; });
   return seeding;
 }
