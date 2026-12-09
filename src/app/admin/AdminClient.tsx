@@ -11,7 +11,7 @@ type Dept = { id: string; name: string; manager_id: string; parent_id: string };
 type U = { id: string; name: string; username: string; role: "hr" | "manager"; active: boolean; temp: string };
 type S = { id: string; full_name: string; job_title: string; date_of_employment: string; department_id: string; manager_id: string; level: Level };
 type Cycle = { id: string; name: string; period: string };
-type Cred = { name: string; username: string; password: string };
+type Cred = { name: string; username: string; password: string; kind?: "form" };
 type Tab = "dept" | "users" | "staff" | "questions" | "period";
 
 export default function AdminClient({ depts, users, staff, cycle, meId, templates, staffPassword }: {
@@ -38,7 +38,7 @@ export default function AdminClient({ depts, users, staff, cycle, meId, template
   }
   const fd = (e: React.FormEvent<HTMLFormElement>) => Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
   const site = typeof window !== "undefined" ? window.location.origin : "";
-  const slip = (c: Cred) => `Tomato Jos Performance Evaluation\nName: ${c.name}\nWebsite: ${site}/login\nUsername: ${c.username}\nPassword: ${c.password}`;
+  const slip = (c: Cred) => c.kind === "form" ? `Tomato Jos Performance Evaluation\nName: ${c.name}\nWebsite: ${site}/staff\nForm password: ${c.password}\n(You can change it on your form.)` : `Tomato Jos Performance Evaluation\nName: ${c.name}\nWebsite: ${site}/login\nUsername: ${c.username}\nPassword: ${c.password}`;
   const copy = async (t: string) => { try { await navigator.clipboard.writeText(t); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* ignore */ } };
 
   const tabs: [Tab, string][] = [["dept", `Departments (${depts.length})`], ["users", `Managers (${managers.length})`], ["staff", `Staff (${staff.length})`], ["questions", `Questions (${templates.length})`], ["period", "Period & access"]];
@@ -71,9 +71,9 @@ export default function AdminClient({ depts, users, staff, cycle, meId, template
       {msg && <div className={`banner flex items-center gap-2 ${msg.ok ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-red-300 bg-red-50 text-red-800"}`} role="status">{msg.ok && <IconCheck width={16} height={16} />}{msg.t}</div>}
       {cred && (
         <div className="mb-4 rounded-2xl border-2 border-olive-500 bg-olive-50 p-5">
-          <p className="font-extrabold text-olive-700">Login ready. Give these details to {cred.name}.</p>
+          <p className="font-extrabold text-olive-700">{cred.kind === "form" ? `New form password ready. Give it to ${cred.name}; they can change it on their form.` : `Login ready. Give these details to ${cred.name}.`}</p>
           <div className="my-3 grid gap-2 rounded-xl bg-white p-4 font-mono text-sm sm:grid-cols-2">
-            <div>Username<br /><b className="text-base">{cred.username}</b></div><div>Password<br /><b className="text-base">{cred.password}</b></div>
+            {cred.kind !== "form" && <div>Username<br /><b className="text-base">{cred.username}</b></div>}<div>Password<br /><b className="text-base">{cred.password}</b></div>
           </div>
           <div className="flex gap-2"><button className="btn btn-olive" onClick={() => copy(slip(cred))}>{copied ? "Copied" : "Copy login details"}</button><button className="btn" onClick={() => setCred(null)}>Close</button></div>
         </div>
@@ -154,7 +154,7 @@ export default function AdminClient({ depts, users, staff, cycle, meId, template
                   <td className="td min-w-52">{deptSelect(s.department_id, (v) => call({ op: "staff_update", id: s.id, department_id: v }))}</td>
                   <td className="td min-w-36">{levelSelect(s.level, (v) => call({ op: "staff_update", id: s.id, level: v }))}</td>
                   <td className="td min-w-44">{mgrSelect(s.manager_id, (v) => call({ op: "staff_update", id: s.id, manager_id: v }))}</td>
-                  <td className="td text-right"><button className="btn btn-danger !min-h-9" onClick={() => confirm(`Remove ${s.full_name}?`) && call({ op: "staff_update", id: s.id, active: false }, "Removed.")}>Remove</button></td></tr>
+                  <td className="td text-right"><button className="btn !min-h-9 mr-2" onClick={() => confirm(`Give ${s.full_name} a NEW form password? Their old one will stop working.`) && call({ op: "staff_pw_reset", id: s.id })}>Reset form password</button><button className="btn btn-danger !min-h-9" onClick={() => confirm(`Remove ${s.full_name}?`) && call({ op: "staff_update", id: s.id, active: false }, "Removed.")}>Remove</button></td></tr>
               ))}{shown.length === 0 && <tr><td colSpan={5} className="td text-stone-500">No staff.</td></tr>}</tbody>
             </table></div>
           </section>

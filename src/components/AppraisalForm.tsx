@@ -6,11 +6,14 @@ import { SCALE, STATUS_LABEL } from "@/lib/types";
 import type { ActionDef } from "@/lib/access";
 import { IconCheckCircle, IconDownload, IconPrinter } from "./Icons";
 import SignaturePad from "./SignaturePad";
+import FormLockCard from "./FormLockCard";
 
 type Props = {
   appraisal: Appraisal; period: string;
   canEditSelf: boolean; canEditMgr: boolean; showMgr: boolean;
   isStaff: boolean; apiUrl: string; pdfUrl: string; actions: ActionDef[];
+  /** staff only: lets the owner lock the form with a personal password */
+  lock?: { hasPassword: boolean; url: string };
 };
 const emptyCareer = (): Career[] => Array.from({ length: 5 }, () => ({ area: "", training: "", duration: "" }));
 const badgeTone: Record<string, string> = { draft: "bg-amber-100 text-amber-800", submitted: "bg-sky-100 text-sky-800", reviewed: "bg-violet-100 text-violet-800", completed: "bg-emerald-100 text-emerald-800" };
@@ -42,6 +45,7 @@ export default function AppraisalForm(p: Props) {
   const [busy, setBusy] = useState(false);
   const [touched, setTouched] = useState(false);
   const [hrSig, setHrSig] = useState("");
+  const [hasPw, setHasPw] = useState(p.lock?.hasPassword ?? true);
   const first = useRef(true);
   const editable = p.canEditSelf || p.canEditMgr;
 
@@ -62,6 +66,7 @@ export default function AppraisalForm(p: Props) {
   }, [self, mgr]); // eslint-disable-line
 
   async function run(def: ActionDef) {
+    if (def.action === "submit" && p.lock && !hasPw) { setErr("Please lock your form with a password first (the \"Lock your form\" box above the signatures), then submit."); document.getElementById("lock")?.scrollIntoView({ behavior: "smooth" }); return; }
     const needSig = (def.action === "submit" && !self.signature) || (def.action === "complete_review" && !mgr.signature) || (def.action === "hr_sign" && !hrSig);
     if (needSig) { setErr("Please sign in the signature box at the bottom of the form before you continue (draw it, or upload / paste a picture of your signature)."); window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); return; }
     if (def.confirm && !window.confirm(def.confirm)) return;
@@ -223,6 +228,8 @@ export default function AppraisalForm(p: Props) {
           </>
         ) : <p className="rounded-xl bg-stone-100 p-3 text-sm text-stone-600">Your manager will add their own scores, comments and development plan after you submit.</p>}
       </div>
+
+      {p.lock && <FormLockCard url={p.lock.url} hasPassword={p.lock.hasPassword} onChange={setHasPw} />}
 
       <div className="card mt-4">
         <h3 className="mb-3 font-bold">Sign-off</h3>

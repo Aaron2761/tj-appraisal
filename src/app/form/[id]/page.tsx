@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getView } from "@/lib/service";
 import { requireStaffAccess } from "@/lib/staffAccess";
+import { formGate, hasFormPassword } from "@/lib/formLock";
+import UnlockForm from "@/components/UnlockForm";
 import { IconArrowLeft } from "@/components/Icons";
 import AppraisalForm from "@/components/AppraisalForm";
 import Steps from "@/components/Steps";
@@ -15,17 +17,31 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   await requireStaffAccess(`/form/${id}`);
   const v = await getView(id);
   if (!v) notFound();
+  const back = `/staff/${v.staff.department_id}`;
+  // The owner's form is protected by their personal password; HR and the appointed manager may read it.
+  const gate = await formGate(v.a, v.staff, true);
+  if (gate === "password") return <UnlockForm id={id} name={v.staff.full_name} back={back} />;
+  if (gate === "locked") return (
+    <div className="card mx-auto mt-8 max-w-md">
+      <h1 className="text-xl font-extrabold">🔒 This form is locked</h1>
+      <p className="mt-2 text-sm text-stone-600">Please ask HR to give you a form password, then come back and open it with that password.</p>
+      <p className="mt-3"><Link className="text-sm font-semibold text-tomato-700 hover:underline" href={back}>← Back to names</Link></p>
+    </div>
+  );
+  const owner = gate === "ok";
+  const hasPw = owner ? await hasFormPassword(v.a.staff_id) : true;
   const a = { ...v.a, manager: {}, hr: {} };
   const draft = a.status === "draft";
-  const actions: ActionDef[] = draft
+  const actions: ActionDef[] = draft && owner
     ? [{ action: "submit", label: "Submit my form", variant: "primary", confirm: "Submit your form to your manager? You will not be able to change it afterwards." }]
     : [];
   return (
     <>
       <Steps current={draft ? 3 : 4} />
-      <p className="mb-3"><Link className="inline-flex items-center gap-1 text-sm font-semibold text-tomato-700 hover:underline" href={`/staff/${v.staff.department_id}`}><IconArrowLeft width={16} height={16} /> Back to names</Link></p>
-      <AppraisalForm key={a.updated_at} appraisal={a} period={a.period} canEditSelf={draft} canEditMgr={false} showMgr={false}
-        isStaff apiUrl={`/api/form/${a.id}`} pdfUrl={`/api/pdf/${a.id}`} actions={actions} />
+      <p className="mb-3"><Link className="inline-flex items-center gap-1 text-sm font-semibold text-tomato-700 hover:underline" href={back}><IconArrowLeft width={16} height={16} /> Back to names</Link></p>
+      <AppraisalForm key={a.updated_at} appraisal={a} period={a.period} canEditSelf={draft && owner} canEditMgr={false} showMgr={false}
+        isStaff apiUrl={`/api/form/${a.id}`} pdfUrl={`/api/pdf/${a.id}`} actions={actions}
+        lock={owner && draft ? { hasPassword: hasPw, url: `/api/form/${a.id}/password` } : undefined} />
     </>
   );
 }

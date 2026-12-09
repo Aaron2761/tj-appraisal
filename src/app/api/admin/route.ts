@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { del, get, list, put, uid } from "@/lib/store";
 import { generatePassword, getMe, hashPassword } from "@/lib/session";
+import { setFormPassword } from "@/lib/formLock";
 import { parseTemplate, templateError, deptChain } from "@/lib/template";
 import type { AppraisalRec, Cycle, Department, Level, Staff, TemplateRec, User } from "@/lib/types";
 
@@ -100,6 +101,12 @@ export async function POST(req: Request) {
       if (b.level !== undefined) next.level = lvl(b.level);
       if (typeof b.active === "boolean") next.active = b.active;
       await put("staff", st.id, next); return NextResponse.json({ ok: true });
+    }
+    case "staff_pw_reset": {
+      const st = await get<Staff>("staff", s(b.id)); if (!st) return bad("Not found.", 404);
+      const pw = generatePassword();
+      await setFormPassword(st.id, pw);
+      return NextResponse.json({ ok: true, credentials: { name: st.full_name, username: "", password: pw, kind: "form" } });
     }
     case "staff_import": {
       // rows: full_name, department (or "Processing / Quality Assurance"), job_title, level, date_of_employment, manager_username

@@ -3,6 +3,7 @@ import { getMe } from "@/lib/session";
 import { getView } from "@/lib/service";
 import { reviewAccess } from "@/lib/access";
 import { hasStaffAccess } from "@/lib/staffAccess";
+import { formGate } from "@/lib/formLock";
 import { renderForms, safeName } from "@/lib/pdf";
 
 export const runtime = "nodejs";
@@ -18,6 +19,7 @@ async function handle(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const me = await getMe();
   const full = !!me && reviewAccess(v.a, v.staff, me).canView;
   if (!full && !(await hasStaffAccess())) return NextResponse.json({ error: "Not allowed." }, { status: 401 });
+  if (!full && (await formGate(v.a, v.staff, false)) !== "ok") return NextResponse.json({ error: "This form is locked. Open it and enter your form password first." }, { status: 403 });
   const a = full ? v.a : { ...v.a, manager: {}, hr: {} };
   const buf = await renderForms([{ a, showMgr: full }]);
   const dl = new URL(req.url).searchParams.get("download") === "1";
