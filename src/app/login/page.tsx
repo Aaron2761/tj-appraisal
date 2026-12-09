@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import PasswordInput from "@/components/PasswordInput";
 
 export default function Login() {
   const [username, setU] = useState(""); const [password, setP] = useState("");
@@ -18,7 +19,7 @@ export default function Login() {
       {err && <div className="banner border-red-300 bg-red-50 text-red-800" role="alert">{err}</div>}
       <form onSubmit={go} className="space-y-4">
         <div><label className="label" htmlFor="u">Username</label><input id="u" className="field" autoComplete="username" autoCapitalize="none" required value={username} onChange={(e) => setU(e.target.value)} /></div>
-        <div><label className="label" htmlFor="p">Password</label><input id="p" type="password" className="field" autoComplete="current-password" required value={password} onChange={(e) => setP(e.target.value)} /></div>
+        <div><label className="label" htmlFor="p">Password</label><PasswordInput id="p" autoComplete="current-password" required value={password} onChange={(e) => setP(e.target.value)} /></div>
         <button className="btn btn-primary w-full" disabled={busy}>{busy ? "Signing in…" : "Log in"}</button>
       </form>
     </div>

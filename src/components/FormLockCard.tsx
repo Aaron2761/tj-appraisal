@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { PadlockIcon } from "./LockIcons";
 import SlideToLock from "./SlideToLock";
+import PasswordInput from "./PasswordInput";
 
 /** The owner locks their form with a personal password: choose it, then slide to lock. */
 export default function FormLockCard({ url, hasPassword, onChange }: { url: string; hasPassword: boolean; onChange: (has: boolean) => void }) {
@@ -40,10 +41,10 @@ export default function FormLockCard({ url, hasPassword, onChange }: { url: stri
       {open ? (
         <form onSubmit={(e) => e.preventDefault()} className="mt-4 grid gap-3 sm:grid-cols-2">
           <label className="text-sm font-semibold">{has ? "New password" : "Choose a password"}
-            <input type="password" className="field mt-1" autoComplete="new-password" maxLength={64} value={pw} onChange={(e) => setPw(e.target.value)} placeholder="At least 6 characters" />
+            <PasswordInput wrapperClassName="mt-1" autoComplete="new-password" maxLength={64} value={pw} onChange={(e) => setPw(e.target.value)} placeholder="At least 6 characters" />
           </label>
           <label className="text-sm font-semibold">Type it again
-            <input type="password" className="field mt-1" autoComplete="new-password" maxLength={64} value={again} onChange={(e) => setAgain(e.target.value)} />
+            <PasswordInput wrapperClassName="mt-1" autoComplete="new-password" maxLength={64} value={again} onChange={(e) => setAgain(e.target.value)} />
           </label>
           <div className="sm:col-span-2">
             <SlideToLock key={round} label={has ? "Slide to save new password" : "Slide to lock your form"} doneLabel="Locked" onComplete={save} />

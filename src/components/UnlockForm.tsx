@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { PadlockIcon } from "./LockIcons";
+import PasswordInput from "./PasswordInput";
 
 /** Shown instead of a form that its owner has locked. */
 export default function UnlockForm({ id, name, back }: { id: string; name: string; back: string }) {
@@ -26,7 +27,7 @@ export default function UnlockForm({ id, name, back }: { id: string; name: strin
       <p className="mt-2 text-sm text-stone-600">This is <b>{name}</b>’s form. Enter the form password that {name} set to open it.</p>
       {err && <p className="mt-3 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-800" role="alert">{err}</p>}
       <form onSubmit={go} className="mt-3 grid gap-3">
-        <input type="password" className="field" autoComplete="current-password" placeholder="Form password" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus />
+        <PasswordInput autoComplete="current-password" placeholder="Form password" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus />
         <button className="btn btn-primary" disabled={busy || !pw}>{busy ? "Checking…" : "Open my form"}</button>
       </form>
       <p className="mt-3 text-xs text-stone-500">Forgot it? Ask HR to give you a new form password.</p>
