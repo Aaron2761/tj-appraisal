@@ -154,8 +154,8 @@ function FormPage({ a, showMgr, safe }: { a: Appraisal; showMgr: boolean; safe?:
       </View>
 
       <View style={st.sig} wrap={false}>
-        {[["Employee's Sign & Date", a.self.signedName, a.self.signedAt, a.self.signature], ["Line Manager (LM) Sign & Date", showMgr ? a.manager.signedName : "", showMgr ? a.manager.signedAt : "", showMgr ? a.manager.signature : ""],
-          ["HR Manager's Sign & Date", showMgr ? a.hr.signedName : "", showMgr ? a.hr.signedAt : "", showMgr ? a.hr.signature : ""]].map(([k, n, d, g]) => (
+        {[["Employee's Sign & Date", a.self.signedName, a.self.signedAt, a.self.signature], ["Line Manager (LM) Sign & Date", a.manager.signedName, a.manager.signedAt, a.manager.signature],
+          ["HR Manager's Sign & Date", a.hr.signedName, a.hr.signedAt, a.hr.signature]].map(([k, n, d, g]) => (
           <View key={k} style={st.sigBox}>
             <Text style={{ fontSize: 8, color: "#57534e" }}>{k}</Text>
             {g && !safe ? <Image src={g} style={{ width: "100%", height: 38, marginTop: 4, objectFit: "contain", objectPosition: "left" }} /> : <Text style={st.sigName}>{t(n)}</Text>}
