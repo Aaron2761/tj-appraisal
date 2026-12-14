@@ -37,11 +37,11 @@ export default function QuestionSets({ templates, depts, staff, call }: {
       const upd = (gi: number, g: Partial<G>) => set({ [key]: groups.map((x, i) => (i === gi ? { ...x, ...g } : x)) } as Partial<Draft>);
       return (
         <div className="space-y-3">
-          <h3 className="rounded-lg bg-tomato-600 px-3 py-2 text-sm font-extrabold uppercase tracking-wide text-white">{title}</h3>
+          <h3 className="font-serif text-xl font-semibold text-stone-900">{title}</h3>
           {groups.map((g, gi) => (
             <div key={gi} className="rounded-xl border border-stone-200 p-3">
               <div className="mb-2 flex gap-2">
-                <input className="field font-bold" aria-label="Group heading" placeholder="Group heading (e.g. Business Objectives)" value={g.title} onChange={(e) => upd(gi, { title: e.target.value })} />
+                <input className="field font-semibold" aria-label="Group heading" placeholder="Group heading (e.g. Business Objectives)" value={g.title} onChange={(e) => upd(gi, { title: e.target.value })} />
                 <button type="button" className="btn btn-danger !min-h-11" onClick={() => confirm("Remove this whole group?") && set({ [key]: groups.filter((_, i) => i !== gi) } as Partial<Draft>)}>Remove group</button>
               </div>
               <div className="space-y-2">
@@ -52,7 +52,7 @@ export default function QuestionSets({ templates, depts, staff, call }: {
                   </div>
                 ))}
               </div>
-              <button type="button" className="btn mt-2 !min-h-9" onClick={() => upd(gi, { items: [...g.items, ""] })}><IconPlus width={16} height={16} /> Add question</button>
+              <button type="button" className="btn mt-2 !min-h-11" onClick={() => upd(gi, { items: [...g.items, ""] })}><IconPlus width={16} height={16} /> Add question</button>
             </div>
           ))}
           <button type="button" className="btn" onClick={() => set({ [key]: [...groups, { title: "", items: [""] }] } as Partial<Draft>)}><IconPlus width={16} height={16} /> Add group</button>
@@ -61,7 +61,7 @@ export default function QuestionSets({ templates, depts, staff, call }: {
     };
     return (
       <section className="card space-y-5">
-        <h2 className="text-lg font-extrabold">{draft.id ? "Edit question set" : "New question set"}</h2>
+        <h2 className="text-lg font-semibold">{draft.id ? "Edit question set" : "New question set"}</h2>
         <div className="grid gap-3 sm:grid-cols-3">
           <div><label className="label">Name</label><input className="field" value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="e.g. Quality Assurance - Supervisors" /></div>
           <div><label className="label">Applies to department</label>
@@ -87,7 +87,7 @@ export default function QuestionSets({ templates, depts, staff, call }: {
   return (
     <section className="card space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-extrabold">Question sets</h2>
+        <h2 className="text-lg font-semibold">Question sets</h2>
         <button className="btn btn-primary" onClick={() => setDraft({ id: "", name: "", department_id: "", level: "all", ind: [{ title: "Business Objectives", items: [""] }], comp: [{ title: "Generic", items: [""] }] })}><IconPlus width={16} height={16} /> New question set</button>
       </div>
       <div className="rounded-xl bg-stone-100 p-3 text-sm text-stone-700">
@@ -98,12 +98,12 @@ export default function QuestionSets({ templates, depts, staff, call }: {
         <thead><tr><th className="th">Name</th><th className="th">Department</th><th className="th">Level</th><th className="th">Used by</th><th className="th"></th></tr></thead>
         <tbody>{[...templates].sort((a, b) => label(a.department_id).localeCompare(label(b.department_id)) || a.name.localeCompare(b.name)).map((t) => (
           <tr key={t.id}>
-            <td className="td font-bold">{t.name}</td><td className="td">{label(t.department_id)}</td>
+            <td className="td font-semibold">{t.name}</td><td className="td">{label(t.department_id)}</td>
             <td className="td">{t.level === "all" ? "All levels" : levelLabel(t.level)}</td><td className="td">{used.get(t.id) ?? 0} staff</td>
             <td className="td"><div className="flex flex-wrap justify-end gap-2">
-              <button className="btn !min-h-9" onClick={() => setDraft(fromRec(t))}>Edit</button>
-              <button className="btn !min-h-9" onClick={() => setDraft(fromRec(t, true))}>Duplicate</button>
-              {t.id !== "tpl-default" && <button className="btn btn-danger !min-h-9" onClick={() => confirm(`Delete "${t.name}"? Affected staff will use the next matching set.`) && call({ op: "template_delete", id: t.id }, "Deleted.")}>Delete</button>}
+              <button className="btn !min-h-11" onClick={() => setDraft(fromRec(t))}>Edit</button>
+              <button className="btn !min-h-11" onClick={() => setDraft(fromRec(t, true))}>Duplicate</button>
+              {t.id !== "tpl-default" && <button className="btn btn-danger !min-h-11" onClick={() => confirm(`Delete "${t.name}"? Affected staff will use the next matching set.`) && call({ op: "template_delete", id: t.id }, "Deleted.")}>Delete</button>}
             </div></td>
           </tr>))}
         </tbody>

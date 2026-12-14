@@ -3,7 +3,7 @@ import { requireStaffAccess } from "@/lib/staffAccess";
 import { currentCycle, directory } from "@/lib/service";
 import { subtreeIds } from "@/lib/template";
 import Steps from "@/components/Steps";
-import { IconBuilding, IconChevronRight } from "@/components/Icons";
+import { IconChevronRight } from "@/components/Icons";
 
 export const dynamic = "force-dynamic";
 
@@ -17,14 +17,13 @@ export default async function StaffDepartments() {
     <>
       <Steps current={1} />
       <h1 className="h1">Select your department</h1>
-      <p className="mb-5 text-stone-500">{cycle.name} · {cycle.period}</p>
+      <p className="mb-6 text-stone-600">{cycle.name}, {cycle.period}</p>
       {depts.length === 0 ? <div className="banner border-sky-200 bg-sky-50 text-sky-900">No departments have been set up yet. Please contact HR.</div> : (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2 sm:grid-cols-2">
           {depts.map((x) => (
-            <Link key={x.id} href={`/staff/${x.id}`} className="card flex items-center gap-3 transition hover:-translate-y-0.5 hover:border-tomato-500 hover:shadow-md">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-tomato-50 text-tomato-600"><IconBuilding width={22} height={22} /></span>
-              <span className="flex-1"><span className="block text-lg font-extrabold text-stone-900">{x.name}</span><span className="text-sm text-stone-500">{x.n} staff</span></span>
-              <IconChevronRight className="text-stone-400" />
+            <Link key={x.id} href={`/staff/${x.id}`} className="row">
+              <span className="flex-1"><span className="block text-lg font-semibold text-stone-900">{x.name}</span><span className="text-sm text-stone-600">{x.n} staff</span></span>
+              <IconChevronRight className="text-stone-600" />
             </Link>
           ))}
         </div>

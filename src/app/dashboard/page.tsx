@@ -9,7 +9,7 @@ import { IconDownload } from "@/components/Icons";
 
 export const dynamic = "force-dynamic";
 type SP = { dept?: string; status?: string; mgr?: string };
-const tone: Record<string, string> = { none: "bg-stone-100 text-stone-600", draft: "bg-amber-100 text-amber-800", submitted: "bg-sky-100 text-sky-800", reviewed: "bg-violet-100 text-violet-800", completed: "bg-emerald-100 text-emerald-800" };
+const tone: Record<string, string> = { none: "bg-stone-100 text-stone-600", draft: "bg-stone-200 text-stone-900", submitted: "bg-sky-100 text-sky-900", reviewed: "bg-indigo-100 text-indigo-900", completed: "bg-emerald-100 text-emerald-800" };
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<SP> }) {
   const me = await getMe();
@@ -43,14 +43,14 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const scope = isHr ? "all" : "team";
   const managers = d.users.filter((u) => u.role === "manager");
   const tiles: [string, number, string, string][] = [
-    ["Total staff", all.length, "", "text-stone-900"], ["Not yet submitted", count("none", "draft"), "notsubmitted", "text-amber-600"],
-    ["Waiting for manager", count("submitted"), "submitted", "text-sky-600"], ["Waiting for HR", count("reviewed"), "reviewed", "text-violet-600"], ["Completed", count("completed"), "completed", "text-emerald-600"],
+    ["Total staff", all.length, "", "text-stone-900"], ["Not yet submitted", count("none", "draft"), "notsubmitted", "text-stone-900"],
+    ["Waiting for manager", count("submitted"), "submitted", "text-stone-900"], ["Waiting for HR", count("reviewed"), "reviewed", "text-stone-900"], ["Completed", count("completed"), "completed", "text-stone-900"],
   ];
 
   return (
     <>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <div><h1 className="h1">{isHr ? "HR Dashboard" : "My team"}</h1><p className="text-stone-500">{cycle.name} · {cycle.period}</p></div>
+        <div><h1 className="h1">{isHr ? "HR Dashboard" : "My team"}</h1><p className="text-stone-500">{cycle.name}, {cycle.period}</p></div>
         <div className="flex flex-wrap gap-2">
           <a className="btn btn-primary" href={`/api/pdf?scope=${scope}`}><IconDownload width={18} height={18} /> All forms (PDF)</a>
           <a className="btn" href={`/api/export?scope=${scope}`}><IconDownload width={18} height={18} /> Excel</a>
@@ -59,23 +59,23 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
       <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
         {tiles.map(([label, n, st, c]) => (
-          <Link key={label} href={q({ status: st })} className="card !p-4 text-center transition hover:border-tomato-500">
-            <b className={`block text-3xl font-extrabold ${c}`}>{n}</b><span className="text-xs font-semibold text-stone-500">{label}</span>
+          <Link key={label} href={q({ status: st })} className="card !p-4 transition-colors duration-150 hover:bg-stone-100">
+            <b className={`block font-serif text-4xl font-semibold ${c}`}>{n}</b><span className="text-sm font-semibold text-stone-700">{label}</span>
           </Link>
         ))}
       </div>
 
       {isHr && (
         <section className="card mb-5 !p-0 overflow-hidden">
-          <h2 className="px-5 pt-4 text-lg font-extrabold">Progress by department</h2>
+          <h2 className="px-5 pt-5 font-serif text-2xl font-semibold">Progress by department</h2>
           <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
             <thead><tr><th className="th">Department</th><th className="th">Manager</th><th className="th">Staff filed</th><th className="th">Manager reviewed</th><th className="th"></th></tr></thead>
             <tbody>{byDept.map((r) => (
               <tr key={r.x.id}>
-                <td className="td font-bold">{deptPath(r.x.id, d.depts)}</td><td className="td">{r.mgr}</td>
-                <td className="td"><span className={r.submitted === r.total ? "font-bold text-emerald-700" : ""}>{r.submitted}/{r.total}</span></td>
+                <td className="td font-semibold">{deptPath(r.x.id, d.depts)}</td><td className="td">{r.mgr}</td>
+                <td className="td"><span className={r.submitted === r.total ? "font-semibold text-emerald-700" : ""}>{r.submitted}/{r.total}</span></td>
                 <td className="td">{r.reviewed}/{r.submitted}{r.waiting > 0 && <span className="badge ml-2 bg-sky-100 text-sky-800">{r.waiting} waiting</span>}</td>
-                <td className="td whitespace-nowrap text-right"><Link className="font-semibold text-tomato-700 hover:underline" href={q({ dept: r.x.id })}>View</Link> · <a className="font-semibold text-tomato-700 hover:underline" href={`/api/pdf?scope=all&dept=${r.x.id}`}>PDF</a></td>
+                <td className="td whitespace-nowrap text-right"><Link className="font-semibold text-stone-900 underline underline-offset-4 hover:decoration-2" href={q({ dept: r.x.id })}>View</Link> <a className="ml-4 font-semibold text-stone-900 underline underline-offset-4 hover:decoration-2" href={`/api/pdf?scope=all&dept=${r.x.id}`}>PDF</a></td>
               </tr>))}
               {byDept.length === 0 && <tr><td colSpan={5} className="td text-stone-500">No staff yet. Add departments and staff in Set-up.</td></tr>}
             </tbody>
@@ -84,7 +84,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       )}
 
       <section className="card !p-0 overflow-hidden">
-        <h2 className="px-5 pt-4 text-lg font-extrabold">{isHr ? "All staff forms" : "My team's forms"}</h2>
+        <h2 className="px-5 pt-5 font-serif text-2xl font-semibold">{isHr ? "All staff forms" : "My team's forms"}</h2>
         {isHr && (
           <form method="get" className="flex flex-wrap items-center gap-2 px-5 py-3">
             <select name="dept" defaultValue={sp.dept ?? ""} aria-label="Department" className="field !w-auto"><option value="">All departments</option>{[...d.depts].sort((a, b) => deptPath(a.id, d.depts).localeCompare(deptPath(b.id, d.depts))).map((x) => <option key={x.id} value={x.id}>{deptPath(x.id, d.depts)}</option>)}</select>
@@ -92,7 +92,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             <select name="status" defaultValue={sp.status ?? ""} aria-label="Status" className="field !w-auto">
               <option value="">All statuses</option><option value="notsubmitted">Not yet submitted</option><option value="submitted">Waiting for manager</option><option value="reviewed">Waiting for HR</option><option value="completed">Completed</option>
             </select>
-            <button className="btn">Filter</button>{(sp.dept || sp.mgr || sp.status) && <Link href="/dashboard" className="text-sm font-semibold text-tomato-700">Clear</Link>}
+            <button className="btn">Filter</button>{(sp.dept || sp.mgr || sp.status) && <Link href="/dashboard" className="text-sm font-semibold text-stone-900">Clear</Link>}
           </form>
         )}
         <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
@@ -109,9 +109,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                   <td className="td">{done ? scoreLabel(r.a?.manager.final) : ""}</td>
                   <td className="td whitespace-nowrap text-right">{filed ? (
                     <span className="inline-flex gap-2">
-                      <Link className={`btn !min-h-9 !px-3 ${r.status === "submitted" ? "btn-primary" : ""}`} href={`/review/${r.a!.id}`}>{r.status === "submitted" ? "Review" : "Open"}</Link>
-                      <a className="btn !min-h-9 !px-3" href={`/api/pdf/${r.a!.id}?download=1`} aria-label={`Download PDF for ${r.s.full_name}`}>PDF</a>
-                    </span>) : <span className="text-xs text-stone-400">Not submitted</span>}</td>
+                      <Link className={`btn !min-h-11 !px-3 ${r.status === "submitted" ? "btn-primary" : ""}`} href={`/review/${r.a!.id}`}>{r.status === "submitted" ? "Review" : "Open"}</Link>
+                      <a className="btn !min-h-11 !px-3" href={`/api/pdf/${r.a!.id}?download=1`} aria-label={`Download PDF for ${r.s.full_name}`}>PDF</a>
+                    </span>) : <span className="text-xs text-stone-600">Not submitted</span>}</td>
                 </tr>);
             })}
             {rows.length === 0 && <tr><td colSpan={6} className="td text-stone-500">Nothing to show.</td></tr>}

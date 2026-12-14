@@ -71,7 +71,7 @@ export default function AdminClient({ depts, users, staff, cycle, meId, template
       {msg && <div className={`banner flex items-center gap-2 ${msg.ok ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-red-300 bg-red-50 text-red-800"}`} role="status">{msg.ok && <IconCheck width={16} height={16} />}{msg.t}</div>}
       {cred && (
         <div className="mb-4 rounded-2xl border-2 border-olive-500 bg-olive-50 p-5">
-          <p className="font-extrabold text-olive-700">{cred.kind === "form" ? `New form password ready. Give it to ${cred.name}; they can change it on their form.` : `Login ready. Give these details to ${cred.name}.`}</p>
+          <p className="font-semibold text-stone-900">{cred.kind === "form" ? `New form password ready. Give it to ${cred.name}; they can change it on their form.` : `Login ready. Give these details to ${cred.name}.`}</p>
           <div className="my-3 grid gap-2 rounded-xl bg-white p-4 font-mono text-sm sm:grid-cols-2">
             {cred.kind !== "form" && <div>Username<br /><b className="text-base">{cred.username}</b></div>}<div>Password<br /><b className="text-base">{cred.password}</b></div>
           </div>
@@ -81,7 +81,7 @@ export default function AdminClient({ depts, users, staff, cycle, meId, template
 
       {tab === "dept" && (
         <section className="card space-y-4">
-          <h2 className="text-lg font-extrabold">Departments and sub-departments</h2>
+          <h2 className="text-lg font-semibold">Departments and sub-departments</h2>
           <form className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]" onSubmit={async (e) => { e.preventDefault(); const f = fd(e); const el = e.currentTarget; if (await call({ op: "dept_add", ...f }, "Department added.")) el.reset(); }}>
             <input name="name" className="field" placeholder="Department name" required aria-label="Department name" />
             {deptSelect("", undefined, "parent_id", false, "Top-level department")}
@@ -93,12 +93,12 @@ export default function AdminClient({ depts, users, staff, cycle, meId, template
             <thead><tr><th className="th">Department</th><th className="th">Sits under</th><th className="th">Manager</th><th className="th">Staff</th><th className="th"></th></tr></thead>
             <tbody>{sortedDepts.map((d) => (
               <tr key={d.id}>
-                <td className="td font-bold" style={{ paddingLeft: 12 + (label(d.id).split(" › ").length - 1) * 18 }}>{d.name}</td>
+                <td className="td font-semibold" style={{ paddingLeft: 12 + (label(d.id).split(" › ").length - 1) * 18 }}>{d.name}</td>
                 <td className="td min-w-44"><select aria-label="Parent department" className="field" defaultValue={d.parent_id} onChange={(e) => call({ op: "dept_update", id: d.id, parent_id: e.target.value })}>
                   <option value="">Top level</option>{sortedDepts.filter((x) => x.id !== d.id).map((x) => <option key={x.id} value={x.id}>{label(x.id)}</option>)}</select></td>
                 <td className="td min-w-44">{mgrSelect(d.manager_id, (v) => call({ op: "dept_update", id: d.id, manager_id: v, apply_to_staff: confirm("Also make this person the line manager of ALL staff currently in this department?") }))}</td>
                 <td className="td">{staff.filter((s) => s.department_id === d.id).length}</td>
-                <td className="td text-right"><button className="btn btn-danger !min-h-9" onClick={() => confirm(`Delete ${d.name}?`) && call({ op: "dept_delete", id: d.id }, "Deleted.")}>Delete</button></td></tr>
+                <td className="td text-right"><button className="btn btn-danger !min-h-11" onClick={() => confirm(`Delete ${d.name}?`) && call({ op: "dept_delete", id: d.id }, "Deleted.")}>Delete</button></td></tr>
             ))}{depts.length === 0 && <tr><td colSpan={5} className="td text-stone-500">No departments yet.</td></tr>}</tbody>
           </table></div>
         </section>
@@ -106,12 +106,12 @@ export default function AdminClient({ depts, users, staff, cycle, meId, template
 
       {tab === "users" && (
         <section className="card space-y-4">
-          <h2 className="text-lg font-extrabold">Manager logins</h2>
+          <h2 className="text-lg font-semibold">Manager logins</h2>
           <form className="grid gap-3 sm:grid-cols-2" onSubmit={async (e) => { e.preventDefault(); const f = fd(e); const el = e.currentTarget; if (await call({ op: "user_add", ...f })) el.reset(); }}>
             <div><label className="label">Full name</label><input name="name" className="field" required /></div>
             <div><label className="label">Username</label><input name="username" className="field" required autoCapitalize="none" placeholder="e.g. j.okafor" /></div>
             <div><label className="label">Department they manage</label>{deptSelect("", undefined, "department_id")}</div>
-            <div><label className="label">Password <span className="font-normal text-stone-400">(leave empty to auto-generate)</span></label><input name="password" className="field" /></div>
+            <div><label className="label">Password <span className="font-normal text-stone-600">(leave empty to auto-generate)</span></label><input name="password" className="field" /></div>
             <div><label className="label">Role</label><select name="role" className="field"><option value="manager">Manager / Supervisor (reviews a team)</option><option value="hr">HR admin</option></select></div>
             <div className="flex items-end"><button className="btn btn-primary w-full sm:w-auto"><IconPlus width={16} height={16} /> Create login</button></div>
           </form>
@@ -119,14 +119,14 @@ export default function AdminClient({ depts, users, staff, cycle, meId, template
             <thead><tr><th className="th">Name</th><th className="th">Department(s)</th><th className="th">Username</th><th className="th">Password</th><th className="th"></th></tr></thead>
             <tbody>{users.map((u) => (
               <tr key={u.id} className={u.active ? "" : "opacity-50"}>
-                <td className="td font-bold">{u.name}<div className="text-xs font-normal text-stone-500">{u.role === "hr" ? "HR admin" : `Manager · ${staff.filter((s) => s.manager_id === u.id).length} staff`}</div></td>
-                <td className="td">{deptsOf(u.id) || <span className="text-stone-400">—</span>}</td>
+                <td className="td font-semibold">{u.name}<div className="text-xs font-normal text-stone-500">{u.role === "hr" ? "HR admin" : `Manager, ${staff.filter((s) => s.manager_id === u.id).length} staff`}</div></td>
+                <td className="td">{deptsOf(u.id) || <span className="text-stone-600">—</span>}</td>
                 <td className="td font-mono">{u.username}</td>
-                <td className="td font-mono">{u.temp ? <span>{u.temp}</span> : <span className="font-sans text-xs text-stone-400">changed by user</span>}</td>
+                <td className="td font-mono">{u.temp ? <span>{u.temp}</span> : <span className="font-sans text-xs text-stone-600">changed by user</span>}</td>
                 <td className="td"><div className="flex flex-wrap justify-end gap-2">
-                  {u.temp && <button className="btn !min-h-9" onClick={() => copy(slip({ name: u.name, username: u.username, password: u.temp }))}>Copy</button>}
-                  <button className="btn !min-h-9" onClick={() => confirm(`Generate a NEW password for ${u.name}?`) && call({ op: "user_reset", id: u.id })}>New password</button>
-                  {u.id !== meId && <button className="btn !min-h-9" onClick={() => call({ op: "user_update", id: u.id, active: !u.active }, u.active ? "Deactivated." : "Reactivated.")}>{u.active ? "Deactivate" : "Reactivate"}</button>}
+                  {u.temp && <button className="btn !min-h-11" onClick={() => copy(slip({ name: u.name, username: u.username, password: u.temp }))}>Copy</button>}
+                  <button className="btn !min-h-11" onClick={() => confirm(`Generate a NEW password for ${u.name}?`) && call({ op: "user_reset", id: u.id })}>New password</button>
+                  {u.id !== meId && <button className="btn !min-h-11" onClick={() => call({ op: "user_update", id: u.id, active: !u.active }, u.active ? "Deactivated." : "Reactivated.")}>{u.active ? "Deactivate" : "Reactivate"}</button>}
                 </div></td></tr>
             ))}</tbody>
           </table></div>
@@ -137,16 +137,16 @@ export default function AdminClient({ depts, users, staff, cycle, meId, template
       {tab === "staff" && (
         <div className="space-y-4">
           <section className="card">
-            <h2 className="mb-3 text-lg font-extrabold">Add a staff member</h2>
+            <h2 className="mb-3 text-lg font-semibold">Add a staff member</h2>
             {depts.length === 0 ? <div className="banner border-sky-200 bg-sky-50 text-sky-900">Create a department first.</div> : <StaffForm depts={sortedDepts} label={label} managers={managers} onSubmit={(f) => call({ op: "staff_add", ...f }, "Staff member added.")} />}
           </section>
           <section className="card">
-            <h2 className="mb-1 text-lg font-extrabold">Add many at once (CSV)</h2>
-            <p className="mb-3 text-sm text-stone-500">Columns: <code className="rounded bg-stone-100 px-1">full_name, department, level, job_title, date_of_employment, manager_username</code>. For a sub-department write the full path, e.g. <code className="rounded bg-stone-100 px-1">Processing / Quality Assurance</code>. Level is staff, supervisor or manager. Missing departments are created. <a className="font-semibold text-tomato-700 underline" href={"data:text/csv;charset=utf-8," + encodeURIComponent("full_name,department,level,job_title,date_of_employment,manager_username\nAda Obi,Processing / Quality Assurance,staff,QA Analyst,2024-03-01,\nTunde Bello,Processing / Packaged Foods,supervisor,Line Supervisor,2023-11-15,\nHauwa Ibrahim,Human Resources,staff,HR Officer,2026-01-12,\n")} download="staff-template.csv">Download template</a></p>
+            <h2 className="mb-1 text-lg font-semibold">Add many at once (CSV)</h2>
+            <p className="mb-3 text-sm text-stone-500">Columns: <code className="rounded bg-stone-100 px-1">full_name, department, level, job_title, date_of_employment, manager_username</code>. For a sub-department write the full path, e.g. <code className="rounded bg-stone-100 px-1">Processing / Quality Assurance</code>. Level is staff, supervisor or manager. Missing departments are created. <a className="font-semibold text-stone-900 underline underline-offset-4" href={"data:text/csv;charset=utf-8," + encodeURIComponent("full_name,department,level,job_title,date_of_employment,manager_username\nAda Obi,Processing / Quality Assurance,staff,QA Analyst,2024-03-01,\nTunde Bello,Processing / Packaged Foods,supervisor,Line Supervisor,2023-11-15,\nHauwa Ibrahim,Human Resources,staff,HR Officer,2026-01-12,\n")} download="staff-template.csv">Download template</a></p>
             <input type="file" accept=".csv" aria-label="CSV file" className="field" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
           </section>
           <section className="card !p-0 overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-4"><h2 className="text-lg font-extrabold">All staff</h2><input className="field !w-64" placeholder="Search…" aria-label="Search staff" value={q} onChange={(e) => setQ(e.target.value)} /></div>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-4"><h2 className="text-lg font-semibold">All staff</h2><input className="field !w-64" placeholder="Search…" aria-label="Search staff" value={q} onChange={(e) => setQ(e.target.value)} /></div>
             <div className="overflow-x-auto"><table className="w-full min-w-[760px]">
               <thead><tr><th className="th">Name</th><th className="th">Department</th><th className="th">Level</th><th className="th">Manager</th><th className="th"></th></tr></thead>
               <tbody>{shown.map((s) => (
@@ -154,7 +154,7 @@ export default function AdminClient({ depts, users, staff, cycle, meId, template
                   <td className="td min-w-52">{deptSelect(s.department_id, (v) => call({ op: "staff_update", id: s.id, department_id: v }))}</td>
                   <td className="td min-w-36">{levelSelect(s.level, (v) => call({ op: "staff_update", id: s.id, level: v }))}</td>
                   <td className="td min-w-44">{mgrSelect(s.manager_id, (v) => call({ op: "staff_update", id: s.id, manager_id: v }))}</td>
-                  <td className="td text-right"><button className="btn !min-h-9 mr-2" onClick={() => confirm(`Give ${s.full_name} a NEW form password? Their old one will stop working.`) && call({ op: "staff_pw_reset", id: s.id })}>Reset form password</button><button className="btn btn-danger !min-h-9" onClick={() => confirm(`Remove ${s.full_name}?`) && call({ op: "staff_update", id: s.id, active: false }, "Removed.")}>Remove</button></td></tr>
+                  <td className="td text-right"><button className="btn !min-h-11 mr-2" onClick={() => confirm(`Give ${s.full_name} a NEW form password? Their old one will stop working.`) && call({ op: "staff_pw_reset", id: s.id })}>Reset form password</button><button className="btn btn-danger !min-h-11" onClick={() => confirm(`Remove ${s.full_name}?`) && call({ op: "staff_update", id: s.id, active: false }, "Removed.")}>Remove</button></td></tr>
               ))}{shown.length === 0 && <tr><td colSpan={5} className="td text-stone-500">No staff.</td></tr>}</tbody>
             </table></div>
           </section>
@@ -166,7 +166,7 @@ export default function AdminClient({ depts, users, staff, cycle, meId, template
       {tab === "period" && (
         <div className="space-y-4">
           <section className="card space-y-3">
-            <h2 className="text-lg font-extrabold">Staff access password</h2>
+            <h2 className="text-lg font-semibold">Staff access password</h2>
             <p className="text-sm text-stone-500">Staff enter this shared password before they can see the staff form. Changing it signs everyone out of the staff form.</p>
             <form className="flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); call({ op: "staff_password", ...fd(e) }, "Staff password updated."); }}>
               <div className="min-w-64 flex-1"><label className="label">Current password</label><input name="password" className="field font-mono" defaultValue={staffPassword} key={staffPassword} /></div>
@@ -174,14 +174,14 @@ export default function AdminClient({ depts, users, staff, cycle, meId, template
             </form>
           </section>
           <section className="card space-y-4">
-            <h2 className="text-lg font-extrabold">Current evaluation period</h2>
+            <h2 className="text-lg font-semibold">Current evaluation period</h2>
             <form className="grid gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); call({ op: "cycle_edit", id: cycle.id, ...fd(e) }); }}>
               <div><label className="label">Name</label><input name="name" className="field" defaultValue={cycle.name} /></div>
               <div><label className="label">Period shown on the form</label><input name="period" className="field" defaultValue={cycle.period} /></div>
               <div><button className="btn btn-primary">Save</button></div>
             </form>
-            <hr className="border-stone-200" />
-            <h3 className="font-bold">Start a new period</h3>
+            <div className="h-4" aria-hidden="true" />
+            <h3 className="font-semibold">Start a new period</h3>
             <p className="text-sm text-stone-500">Everyone gets a fresh, empty form. Old forms are kept. <b>Download the PDF and Excel first.</b></p>
             <form className="grid gap-3 sm:grid-cols-2" onSubmit={async (e) => { e.preventDefault(); if (confirm("Start a new period? Everyone will get a new blank form.")) await call({ op: "cycle_new", ...fd(e) }, "New period started."); }}>
               <div><label className="label">Name</label><input name="name" className="field" placeholder="Annual Appraisal 2027" required /></div>

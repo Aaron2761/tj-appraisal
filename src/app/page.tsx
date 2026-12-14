@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getMe } from "@/lib/session";
 import { COMPANY } from "@/lib/types";
-import { IconArrowRight, IconBriefcase, IconUsers } from "@/components/Icons";
 
 export const dynamic = "force-dynamic";
 
@@ -12,34 +11,33 @@ export default async function Home() {
   if (problem) {
     return (
       <div className="card mx-auto mt-8 max-w-xl border-red-300 bg-red-50 text-red-900">
-        <h1 className="text-lg font-extrabold">The site cannot reach its database</h1>
+        <h1 className="text-lg font-semibold">The site cannot reach its database</h1>
         <p className="mt-2 text-sm">{problem}</p>
-        <p className="mt-3 text-sm">Open <a className="font-bold underline" href="/api/health">/api/health</a> to see exactly what to fix (missing Supabase keys, or the table not created).</p>
+        <p className="mt-3 text-sm">Open <a className="font-semibold underline" href="/api/health">/api/health</a> to see exactly what to fix (missing Supabase keys, or the table not created).</p>
       </div>
     );
   }
   return (
     <>
-      <div className="mb-8 mt-4 text-center">
+      <section className="grid items-center gap-8 pt-2 sm:grid-cols-[1fr_auto]">
+        <div>
+          <h1 className="h1 max-w-[16ch] !text-4xl sm:!text-5xl">{COMPANY} annual performance evaluation</h1>
+          <p className="mt-5 max-w-[52ch] text-stone-700">
+            Fill in your <span className="pen">self-assessment</span>, lock it with a password only you know, and send it to your line manager. They add their review, and HR confirms it.
+          </p>
+          <div className="mt-7"><Link href="/staff" className="btn btn-primary">Open my form</Link></div>
+        </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="" className="mx-auto mb-3 h-28 w-auto" />
-        <h1 className="h1">{COMPANY} Annual Performance Evaluation</h1>
-        <p className="mt-2 text-stone-600">Select how you want to continue.</p>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Link href="/staff" className="card flex flex-col gap-3 transition hover:border-tomato-500 hover:shadow-md">
-          <span className="grid h-12 w-12 place-items-center rounded-xl bg-tomato-50 text-tomato-600"><IconUsers width={26} height={26} /></span>
-          <h2 className="text-xl font-extrabold">Staff</h2>
-          <p className="flex-1 text-sm text-stone-600">Complete your self-assessment: choose your department, select your name, answer the questions and submit.</p>
-          <span className="btn btn-primary">Open staff form <IconArrowRight width={18} height={18} /></span>
-        </Link>
-        <Link href={me ? "/dashboard" : "/login"} className="card flex flex-col gap-3 transition hover:border-olive-500 hover:shadow-md">
-          <span className="grid h-12 w-12 place-items-center rounded-xl bg-olive-50 text-olive-700"><IconBriefcase width={26} height={26} /></span>
-          <h2 className="text-xl font-extrabold">Manager / HR</h2>
-          <p className="flex-1 text-sm text-stone-600">{me ? `Signed in as ${me.name}.` : "Sign in with the username and password issued by HR."} Review your team&apos;s forms{me?.role === "hr" ? " and manage the appraisal process" : ""}.</p>
-          <span className="btn btn-olive">{me ? "Open dashboard" : "Sign in"} <IconArrowRight width={18} height={18} /></span>
-        </Link>
-      </div>
+        <img src="/logo.png" alt="" width={208} height={320} className="hidden h-52 w-auto sm:block" />
+      </section>
+
+      <section className="mt-14 max-w-xl rounded-2xl bg-white p-6">
+        <h2 className="font-serif text-2xl font-semibold text-stone-900">Managers and HR</h2>
+        <p className="mt-2 text-stone-700">
+          {me ? `You are signed in as ${me.name}. Review your team's forms${me.role === "hr" ? " and manage the appraisal process" : ""}.` : "Sign in with the username and password HR gave you to review your team's forms."}
+        </p>
+        <div className="mt-5"><Link href={me ? "/dashboard" : "/login"} className="btn btn-olive">{me ? "Open dashboard" : "Sign in as manager or HR"}</Link></div>
+      </section>
     </>
   );
 }

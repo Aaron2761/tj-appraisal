@@ -15,7 +15,7 @@ export default function Login() {
   return (
     <div className="card mx-auto mt-6 max-w-md">
       <h1 className="h1 mb-1">Manager / HR login</h1>
-      <p className="mb-4 text-sm text-stone-500">Staff don&apos;t need to log in. <a className="font-semibold text-tomato-700 underline" href="/staff">Go to the staff form</a></p>
+      <p className="mb-4 text-sm text-stone-500">Staff don&apos;t need to log in. <a className="font-semibold text-stone-900 underline underline-offset-4" href="/staff">Go to the staff form</a></p>
       {err && <div className="banner border-red-300 bg-red-50 text-red-800" role="alert">{err}</div>}
       <form onSubmit={go} className="space-y-4">
         <div><label className="label" htmlFor="u">Username</label><input id="u" className="field" autoComplete="username" autoCapitalize="none" required value={username} onChange={(e) => setU(e.target.value)} /></div>
