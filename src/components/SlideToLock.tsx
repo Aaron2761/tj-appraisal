@@ -54,7 +54,7 @@ export default function SlideToLock({ label, doneLabel = "Locked", busyLabel = "
       </span>
       <button type="button" role="slider" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={done ? 100 : pct}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key}
-        className={`absolute left-1 top-1 flex h-[52px] w-[52px] items-center justify-center rounded-full text-white shadow-md outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tomato-700 ${done ? "bg-emerald-600" : "bg-tomato-600"} ${drag ? "cursor-grabbing" : "cursor-grab"}`}
+        className={`absolute left-1 top-1 flex h-[52px] w-[52px] items-center justify-center rounded-full text-white shadow-md outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tomato-700 ${done ? "bg-emerald-700" : "bg-tomato-600"} ${drag ? "cursor-grabbing" : "cursor-grab"}`}
         style={{ transform: `translateX(${x}px)`, transition: ease }}>
         <PadlockIcon closed={done || pct >= 90} className="h-6 w-6" />
       </button>

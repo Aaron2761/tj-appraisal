@@ -23,7 +23,7 @@ export default function UnlockForm({ id, name, back }: { id: string; name: strin
   }
   return (
     <div className="card mx-auto mt-8 max-w-md">
-      <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-stone-200 text-stone-900"><PadlockIcon closed className="h-6 w-6" /></span><h1 className="text-xl font-semibold">This form is locked</h1></div>
+      <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sea-100 text-sea-800"><PadlockIcon closed className="h-6 w-6" /></span><h1 className="text-xl font-semibold">This form is locked</h1></div>
       <p className="mt-2 text-sm text-stone-600">This is <b>{name}</b>’s form. Enter the form password that {name} set to open it.</p>
       {err && <p className="mt-3 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-800" role="alert">{err}</p>}
       <form onSubmit={go} className="mt-3 grid gap-3">

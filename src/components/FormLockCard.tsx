@@ -27,7 +27,7 @@ export default function FormLockCard({ url, hasPassword, onChange }: { url: stri
   return (
     <div className="card mt-4" id="lock">
       <div className="flex items-start gap-3">
-        <span className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${has ? "bg-emerald-100 text-emerald-800" : "bg-stone-200 text-stone-900"}`}><PadlockIcon closed={has} className="h-6 w-6" /></span>
+        <span className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${has ? "bg-emerald-100 text-emerald-800" : "bg-sea-100 text-sea-800"}`}><PadlockIcon closed={has} className="h-6 w-6" /></span>
         <div>
           <h3 className="font-semibold">{has ? "Your form is locked" : "Lock your form with a password"}</h3>
           <p className="mt-0.5 text-sm text-stone-600">

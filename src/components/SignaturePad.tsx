@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { IconUpload, IconX } from "./Icons";
 
 const W = 600, H = 200;
 
@@ -68,8 +69,8 @@ export default function SignaturePad({ value, onChange, label }: { value?: strin
         className="h-auto w-full cursor-crosshair rounded-lg border border-stone-300 bg-white" style={{ touchAction: "none", aspectRatio: `${W} / ${H}` }} />
       <p className="mt-1 text-xs text-stone-500">Draw your signature above with your finger, pen or mouse. You can also upload a picture of it, or click here and paste one (Ctrl+V).</p>
       <div className="mt-2 flex flex-wrap gap-2">
-        <button type="button" className="btn !min-h-11 !px-3" onClick={clear}>Clear</button>
-        <button type="button" className="btn !min-h-11 !px-3" onClick={() => file.current?.click()}>Upload picture</button>
+        <button type="button" className="btn !min-h-11 !px-3" onClick={clear}><IconX width={18} height={18} /> Clear</button>
+        <button type="button" className="btn !min-h-11 !px-3" onClick={() => file.current?.click()}><IconUpload width={18} height={18} /> Upload picture</button>
         <input ref={file} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) loadFile(f); e.target.value = ""; }} />
       </div>
     </div>

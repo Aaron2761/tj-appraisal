@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { IconCheck, IconArrowRight } from "@/components/Icons";
+import { IconCheck, IconUser } from "@/components/Icons";
 
 type P = { id: string; name: string; title: string; done: boolean };
 
@@ -27,9 +27,9 @@ export default function NameList({ people }: { people: P[] }) {
         {shown.map((p) => (
           <li key={p.id}>
             <button disabled={!!busy} onClick={() => open(p.id)} className="row min-h-20 justify-between">
-              <span><span className="block text-lg font-semibold text-stone-900">{p.name}</span><span className="block text-sm text-stone-600">{p.title}</span></span>
+              <span className="flex items-center gap-3"><IconUser className="shrink-0 text-sea-700" /><span><span className="block text-lg font-semibold text-stone-900">{p.name}</span><span className="block text-sm text-stone-600">{p.title}</span></span></span>
               <span className={`badge gap-1 ${p.done ? "bg-emerald-100 text-emerald-900" : "bg-stone-200 text-stone-900"}`}>
-                {busy === p.id ? "Opening…" : p.done ? <>Submitted <IconCheck width={13} height={13} strokeWidth={3} /></> : <>Open form <IconArrowRight width={13} height={13} /></>}
+                {busy === p.id ? "Opening…" : p.done ? <>Submitted <IconCheck width={13} height={13} strokeWidth={3} /></> : "Open form"}
               </span>
             </button>
           </li>

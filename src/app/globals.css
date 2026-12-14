@@ -1,47 +1,55 @@
 @import "tailwindcss";
 
 /*
-  Look: a carefully printed appraisal form. Cool ink-and-paper neutrals, one red pen for the action that matters.
-  Tokens are named by job. Contrast (WCAG 2.2, calculated):
-    --text on --bg 16.0:1      --text-muted on --bg 5.5:1     --text-soft on --bg 6.9:1
-    white on --accent 6.4:1    white on --accent-hover 8.8:1  --line-strong on white 3.7:1 (field borders)
-    --focus on white 6.1:1     --focus on --bg 5.6:1
+  Look: a carefully printed appraisal form, kept light and friendly. Cool paper-and-slate neutrals, a calm blue for
+  "selected / in progress", and one tomato red for the action that matters. Tokens are named by job.
+  Contrast (WCAG 2.2, calculated):
+    --text on --bg 13.3:1        --text-soft on --bg 7.9:1       --text-muted on --bg 5.2:1
+    white on --accent 5.0:1      white on --accent-hover 7.1:1   white on --select 5.3:1
+    --line-strong on --bg 3.5:1 (field borders)                  --focus on white 6.1:1, on --bg 5.8:1
 */
 :root {
-  --bg: #f3f6f9;
+  --bg: #f6f9fc;
   --surface: #ffffff;
-  --surface-2: #e8edf2;
-  --text: #101b26;
-  --text-soft: #46566a;
-  --text-muted: #556577;
-  --line: #d3dbe4;
+  --surface-2: #eef3f8;
+  --text: #1e2d3d;
+  --text-soft: #3e4f63;
+  --text-muted: #5a6b7e;
+  --line: #dce4ec;
   --line-strong: #76869a;
-  --ink: #1c2a39;
-  --accent: #b42a1a;
-  --accent-hover: #8f2014;
+  --select: #2b6cb8;
+  --accent: #d0341f;
+  --accent-hover: #a82716;
   --danger: #a61b1b;
   --focus: #1f5fbf;
 }
 
 @theme {
   /* the existing stone-* classes become cool slate neutrals */
-  --color-stone-50: #f3f6f9;
-  --color-stone-100: #e8edf2;
-  --color-stone-200: #d3dbe4;
-  --color-stone-300: #b4c0cc;
+  --color-stone-50: #f6f9fc;
+  --color-stone-100: #eef3f8;
+  --color-stone-200: #dce4ec;
+  --color-stone-300: #b8c5d3;
   --color-stone-400: #76869a;
-  --color-stone-500: #556577;
-  --color-stone-600: #46566a;
-  --color-stone-700: #2f3e50;
-  --color-stone-800: #1c2a39;
-  --color-stone-900: #101b26;
-  /* tomato = the single accent (the logo's red, deepened so white text passes) */
-  --color-tomato-50: #fbeeec;
-  --color-tomato-100: #f5d9d5;
-  --color-tomato-200: #ebb3ab;
-  --color-tomato-500: #c23020;
-  --color-tomato-600: #b42a1a;
-  --color-tomato-700: #8f2014;
+  --color-stone-500: #5a6b7e;
+  --color-stone-600: #4b5c70;
+  --color-stone-700: #3e4f63;
+  --color-stone-800: #2b3c4f;
+  --color-stone-900: #1e2d3d;
+  /* tomato = the single accent (the logo's red; white text on it passes) */
+  --color-tomato-50: #fdefec;
+  --color-tomato-100: #f9dbd6;
+  --color-tomato-200: #f0b6ae;
+  --color-tomato-500: #d9432e;
+  --color-tomato-600: #d0341f;
+  --color-tomato-700: #a82716;
+  /* sea = calm blue for selected and in-progress states */
+  --color-sea-50: #eef4fb;
+  --color-sea-100: #dce9f7;
+  --color-sea-200: #bcd4ee;
+  --color-sea-600: #2b6cb8;
+  --color-sea-700: #1d4f8f;
+  --color-sea-800: #17406f;
   --color-olive-50: #f1f2e3;
   --color-olive-100: #e2e4bd;
   --color-olive-500: #7a7b18;
@@ -58,11 +66,11 @@
 }
 
 @layer base {
-  html { font-size: 16px; }
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
   body { background: var(--bg); color: var(--text); font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { font-family: var(--font-display), Georgia, serif; text-wrap: balance; }
   p, li { text-wrap: pretty; }
-  ::selection { background: var(--ink); color: #fff; }
+  ::selection { background: var(--select); color: #fff; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -70,10 +78,10 @@
 }
 
 @layer components {
-  .card { @apply rounded-2xl border border-stone-200 bg-white p-5; }
+  .card { @apply rounded-2xl border border-stone-200 bg-white p-4 sm:p-5; }
   .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-stone-400 bg-white px-4 py-2 text-base font-semibold text-stone-900 transition-colors duration-150 hover:bg-stone-100 active:bg-stone-200 disabled:cursor-not-allowed disabled:opacity-60; }
   .btn-primary { @apply border-tomato-600 bg-tomato-600 text-white hover:border-tomato-700 hover:bg-tomato-700 active:bg-tomato-700; }
-  .btn-olive { @apply border-stone-800 bg-stone-800 text-white hover:border-stone-900 hover:bg-stone-900 active:bg-stone-900; }
+  .btn-olive { @apply border-sea-200 bg-sea-100 text-sea-800 hover:border-sea-600 hover:bg-sea-200 active:bg-sea-200; }
   .btn-danger { @apply border-red-300 text-red-800 hover:bg-red-50 active:bg-red-100; }
   .field { @apply min-h-11 w-full rounded-xl border border-stone-400 bg-white px-3 py-2 text-base text-stone-900 placeholder:text-stone-500 read-only:bg-stone-100 disabled:bg-stone-100; }
   .label { @apply mb-1 block text-base font-semibold text-stone-800; }
@@ -83,11 +91,5 @@
   .banner { @apply mb-4 rounded-xl border px-4 py-3 text-base; }
   .h1 { @apply mb-2 font-serif text-3xl font-semibold leading-[1.1] tracking-tight text-stone-900 sm:text-4xl; }
   /* a clickable row in a list (departments, names): space separates them, not lines */
-  .row { @apply flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-xl bg-white px-4 py-3 text-left transition-colors duration-150 hover:bg-stone-200 disabled:cursor-not-allowed disabled:opacity-60; }
-  /* the one highlight idea: a reviewer's red pen circled round the phrase that matters */
-  .pen { position: relative; display: inline-block; white-space: nowrap; z-index: 0; }
-  .pen::after {
-    content: ""; position: absolute; inset: -0.22em -0.35em; z-index: -1; pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M14 36C8 14 56 6 104 6s92 9 90 27c-2 18-54 23-98 21S12 52 16 32' fill='none' stroke='%23b42a1a' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  }
+  .row { @apply flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-xl bg-white px-4 py-3 text-left transition-colors duration-150 hover:bg-stone-200 disabled:cursor-not-allowed disabled:opacity-60; overflow-wrap: anywhere; }
 }

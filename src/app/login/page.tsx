@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { IconLogIn } from "@/components/Icons";
 import PasswordInput from "@/components/PasswordInput";
 
 export default function Login() {
@@ -20,7 +21,7 @@ export default function Login() {
       <form onSubmit={go} className="space-y-4">
         <div><label className="label" htmlFor="u">Username</label><input id="u" className="field" autoComplete="username" autoCapitalize="none" required value={username} onChange={(e) => setU(e.target.value)} /></div>
         <div><label className="label" htmlFor="p">Password</label><PasswordInput id="p" autoComplete="current-password" required value={password} onChange={(e) => setP(e.target.value)} /></div>
-        <button className="btn btn-primary w-full" disabled={busy}>{busy ? "Signing in…" : "Log in"}</button>
+        <button className="btn btn-primary w-full" disabled={busy}>{busy ? "Signing in…" : <><IconLogIn width={20} height={20} /> Sign in</>}</button>
       </form>
     </div>
   );

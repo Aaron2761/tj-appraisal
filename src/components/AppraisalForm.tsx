@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import type { Appraisal, Career, Group, ManagerData, SelfData } from "@/lib/types";
 import { SCALE, STATUS_LABEL } from "@/lib/types";
 import type { ActionDef } from "@/lib/access";
-import { IconCheckCircle, IconDownload, IconPrinter } from "./Icons";
+import { IconCheck, IconCheckCircle, IconDownload, IconPen, IconPrinter, IconSend, IconUndo } from "./Icons";
 import SignaturePad from "./SignaturePad";
 import FormLockCard from "./FormLockCard";
 
@@ -19,15 +19,15 @@ const emptyCareer = (): Career[] => Array.from({ length: 5 }, () => ({ area: "",
 const badgeTone: Record<string, string> = { draft: "bg-stone-200 text-stone-900", submitted: "bg-sky-100 text-sky-900", reviewed: "bg-indigo-100 text-indigo-900", completed: "bg-emerald-100 text-emerald-900" };
 
 function Pills({ value, onChange, disabled, label, tone }: { value?: number; onChange: (n: number) => void; disabled: boolean; label: string; tone: "staff" | "mgr" }) {
-  const on = tone === "staff" ? "border-stone-900 bg-stone-900 text-white" : "border-stone-900 bg-stone-900 text-white";
+  const on = tone === "staff" ? "border-sea-600 bg-sea-600 text-white" : "border-sea-600 bg-sea-600 text-white";
   return (
     <div role="radiogroup" aria-label={label} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
       {SCALE.map((s) => {
         const sel = value === s.v;
         return (
           <button key={s.v} type="button" role="radio" aria-checked={sel} disabled={disabled} onClick={() => onChange(s.v)}
-            className={`flex min-h-12 flex-col items-center justify-center rounded-xl border px-2 py-1.5 text-center leading-tight transition-colors duration-150 ${sel ? on : "border-stone-300 bg-white text-stone-700 hover:border-stone-400 hover:bg-stone-50"} ${disabled && !sel ? "opacity-40" : ""} ${disabled ? "cursor-default" : "cursor-pointer"}`}>
-            <span className="text-sm font-semibold">{s.label}</span>
+            className={`flex min-h-12 items-center justify-center gap-1.5 rounded-xl border px-2 py-1.5 text-center leading-tight transition-colors duration-150 ${sel ? on : "border-stone-300 bg-white text-stone-700 hover:border-stone-400 hover:bg-stone-50"} ${disabled && !sel ? "opacity-40" : ""} ${disabled ? "cursor-default" : "cursor-pointer"}`}>
+            {sel && <IconCheck width={16} height={16} strokeWidth={3} />}<span className="text-sm font-semibold">{s.label}</span>
           </button>
         );
       })}
@@ -125,7 +125,7 @@ export default function AppraisalForm(p: Props) {
 
   const sig = (title: string, o: { editable: boolean; value?: string; set?: (v: string) => void; name?: string; at?: string }) => (
     <div className="min-h-24 rounded-xl border border-dashed border-stone-400 p-3">
-      <p className="text-base font-semibold text-stone-800">{title}</p>
+      <p className="flex items-center gap-2 text-base font-semibold text-stone-800"><IconPen width={18} height={18} className="text-sea-700" />{title}</p>
       {o.editable ? <SignaturePad label={`${title} signature`} value={o.value} onChange={(v) => o.set?.(v)} />
         : o.value ? (
           <>{/* eslint-disable-next-line @next/next/no-img-element */}
@@ -137,6 +137,7 @@ export default function AppraisalForm(p: Props) {
   );
   const hrEditable = p.actions.some((d) => d.action === "hr_sign");
   const anySign = p.canEditSelf || p.canEditMgr || hrEditable;
+  const actIcon = (a: string) => a === "submit" || a === "complete_review" ? <IconSend width={18} height={18} /> : a === "hr_sign" ? <IconCheckCircle width={18} height={18} /> : <IconUndo width={18} height={18} />;
 
   return (
     <div className="pb-28">
@@ -240,19 +241,19 @@ export default function AppraisalForm(p: Props) {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-stone-200 bg-white">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-stone-200 bg-white pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-          <div className="text-sm text-stone-600" aria-live="polite">
+          <div className="w-full text-sm text-stone-600 sm:w-auto" aria-live="polite">
             {editable ? <>
               <b className="text-stone-900">{answered}/{ids.length}</b> answered,{" "}
               {saveState === "saving" ? "Saving…" : saveState === "saved" ? "Saved" : saveState === "dirty" ? "Unsaved…" : saveState === "error" ? "Not saved - check your internet connection" : "Autosave on"}
             </> : "Read only"}
           </div>
-          <div className="flex flex-wrap gap-2">
-            <a className="btn" href={`${p.pdfUrl}?download=1`}><IconDownload width={18} height={18} /> PDF</a>
+          <div className="flex w-full gap-2 sm:w-auto">
+            <a className="btn flex-1 sm:flex-none" href={`${p.pdfUrl}?download=1`}><IconDownload width={18} height={18} /> PDF</a>
             <a className="btn hidden sm:inline-flex" href={p.pdfUrl} target="_blank"><IconPrinter width={18} height={18} /> Print</a>
             {p.actions.map((d) => (
-              <button key={d.action} disabled={busy} onClick={() => run(d)} className={`btn ${d.variant === "primary" ? "btn-primary" : d.variant === "danger" ? "btn-danger" : ""}`}>{d.label}</button>
+              <button key={d.action} disabled={busy} onClick={() => run(d)} className={`btn flex-1 text-center sm:flex-none ${d.variant === "primary" ? "btn-primary" : d.variant === "danger" ? "btn-danger" : ""}`}>{actIcon(d.action)} {d.label}</button>
             ))}
           </div>
         </div>

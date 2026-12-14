@@ -6,7 +6,7 @@ import { deptPath, subtreeIds } from "@/lib/template";
 import { list } from "@/lib/store";
 import type { AppraisalRec } from "@/lib/types";
 import Steps from "@/components/Steps";
-import { IconArrowLeft, IconChevronRight } from "@/components/Icons";
+import { IconArrowLeft, IconChevronRight, IconFolder } from "@/components/Icons";
 import NameList from "./NameList";
 
 export const dynamic = "force-dynamic";
@@ -39,6 +39,7 @@ export default async function Names({ params }: { params: Promise<{ deptId: stri
           <div className="grid gap-2 sm:grid-cols-2">
             {subs.map((x) => (
               <Link key={x.id} href={`/staff/${x.id}`} className="row">
+                <IconFolder className="shrink-0 text-sea-700" />
                 <span className="flex-1"><span className="block text-lg font-semibold text-stone-900">{x.name}</span><span className="text-sm text-stone-600">{x.n} staff</span></span>
                 <IconChevronRight className="text-stone-600" />
               </Link>

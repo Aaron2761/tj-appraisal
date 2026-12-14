@@ -3,7 +3,7 @@ import { requireStaffAccess } from "@/lib/staffAccess";
 import { currentCycle, directory } from "@/lib/service";
 import { subtreeIds } from "@/lib/template";
 import Steps from "@/components/Steps";
-import { IconChevronRight } from "@/components/Icons";
+import { IconBuilding, IconChevronRight } from "@/components/Icons";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +22,7 @@ export default async function StaffDepartments() {
         <div className="grid gap-2 sm:grid-cols-2">
           {depts.map((x) => (
             <Link key={x.id} href={`/staff/${x.id}`} className="row">
+              <IconBuilding className="shrink-0 text-sea-700" />
               <span className="flex-1"><span className="block text-lg font-semibold text-stone-900">{x.name}</span><span className="text-sm text-stone-600">{x.n} staff</span></span>
               <IconChevronRight className="text-stone-600" />
             </Link>
