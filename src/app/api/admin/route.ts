@@ -91,6 +91,7 @@ export async function POST(req: Request) {
     }
     case "staff_update": {
       const st = await get<Staff>("staff", s(b.id)); if (!st) return bad("Not found.", 404);
+      if (b.full_name !== undefined && !s(b.full_name)) return bad("The name cannot be empty.");
       const next = { ...st };
       for (const k of ["full_name", "job_title", "date_of_employment"] as const) if (b[k] !== undefined) next[k] = s(b[k]);
       if (b.department_id !== undefined) {

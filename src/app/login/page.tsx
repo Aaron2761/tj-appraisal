@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { IconLogIn } from "@/components/Icons";
 import PasswordInput from "@/components/PasswordInput";
 
 export default function Login() {
@@ -14,14 +13,16 @@ export default function Login() {
     window.location.href = "/dashboard";
   }
   return (
-    <div className="card mx-auto mt-6 max-w-md">
+    <div className="card mx-auto mt-6 max-w-md !p-6">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo.png" alt="" width={208} height={320} className="mb-3 h-16 w-auto" />
       <h1 className="h1 mb-1">Manager / HR login</h1>
-      <p className="mb-4 text-sm text-stone-500">Staff don&apos;t need to log in. <a className="font-semibold text-stone-900 underline underline-offset-4" href="/staff">Go to the staff form</a></p>
+      <p className="mb-4 text-sm text-stone-500">Staff don&apos;t need to log in. <a className="font-semibold text-tomato-700 underline" href="/staff">Go to the staff form</a></p>
       {err && <div className="banner border-red-300 bg-red-50 text-red-800" role="alert">{err}</div>}
       <form onSubmit={go} className="space-y-4">
         <div><label className="label" htmlFor="u">Username</label><input id="u" className="field" autoComplete="username" autoCapitalize="none" required value={username} onChange={(e) => setU(e.target.value)} /></div>
         <div><label className="label" htmlFor="p">Password</label><PasswordInput id="p" autoComplete="current-password" required value={password} onChange={(e) => setP(e.target.value)} /></div>
-        <button className="btn btn-primary w-full" disabled={busy}>{busy ? "Signing in…" : <><IconLogIn width={20} height={20} /> Sign in</>}</button>
+        <button className="btn btn-primary w-full" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
       </form>
     </div>
   );
