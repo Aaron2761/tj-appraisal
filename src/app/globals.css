@@ -40,4 +40,3 @@
   .tab { @apply -mb-px shrink-0 border-b-2 border-transparent px-4 py-2.5 text-sm font-semibold text-stone-600 hover:text-stone-900; }
   .tab[aria-selected="true"] { @apply border-tomato-600 text-tomato-700; }
 }
-}
